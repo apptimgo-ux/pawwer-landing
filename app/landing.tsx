@@ -6,6 +6,7 @@ import GeneratedGallery from './GeneratedGallery';
 import PawrtnerExplorer from './PawrtnerExplorer';
 import { HeroeEstudio, DetalleEstudio, PawwerEsMas } from './inicio-estudio';
 import PromocionAnual from './promocion-anual';
+import novedad from './novedad-banner.module.css';
 
 export default function Landing({ locale }: { locale: Locale }) {
   const homeHref = locale === 'es' ? '/' : '/en';
@@ -14,6 +15,12 @@ export default function Landing({ locale }: { locale: Locale }) {
     <>
       <Header locale={locale} homeHref={homeHref} altHref={altHref} />
       <LandingImageZoom locale={locale} />
+      <aside className={novedad.banner} aria-label={locale === 'es' ? 'Novedades' : 'What’s new'}>
+        <a href={locale === 'es' ? '/novedades/pawwer-2-0' : '/en/news/pawwer-2-0'}>
+          <span>{locale === 'es' ? 'PAWWER 2.0 ya está disponible' : 'PAWWER 2.0 is now available'}</span>
+          <span>{locale === 'es' ? 'Ver novedades' : 'See what’s new'}</span> <span aria-hidden>↗</span>
+        </a>
+      </aside>
       <main id="contenido" lang={locale === 'en' ? 'en' : undefined}>
         {/* Inicio (15-oct-2026): héroe con estilos animados, el detalle de lo que creas y «PAWWER es todavía más». */}
         <HeroeEstudio locale={locale} />

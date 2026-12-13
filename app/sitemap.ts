@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const ahora = new Date();
   const abs = (ruta: string) => `${SITE_URL}${ruta === '/' ? '' : ruta}`;
 
-  return RUTAS.flatMap(({ es, en, prioridad }) => {
+  return [...RUTAS, { es: '/novedades/pawwer-2-0', en: '/en/news/pawwer-2-0', prioridad: 0.7 }].flatMap(({ es, en, prioridad }) => {
     const languages = { 'es-MX': abs(es), en: abs(en), 'x-default': abs(es) };
     const cambio = prioridad >= 0.8 ? ('weekly' as const) : ('monthly' as const);
     return [
