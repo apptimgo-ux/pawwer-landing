@@ -35,7 +35,7 @@ export default function CtaFija() {
 
   return (
     <div className={`cta-fija${visible ? ' visible' : ''}`}>
-      <a href={`#${seccion}`}>{distribuidores ? (english ? 'Become a distributor' : 'Quiero ser distribuidor') : (english ? 'Start your 7-day trial' : 'Empieza tu prueba de 7 días')}</a>
+      <a href={`#${seccion}`}>{distribuidores ? (english ? 'Become a distributor' : 'Quiero ser distribuidor') : (english ? 'See plans' : 'Ver planes')}</a>
     </div>
   );
 }

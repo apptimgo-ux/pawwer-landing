@@ -1,23 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { planHref, type Locale, type Plan } from './site-content';
 
-/**
- * LAS TARJETAS DE PLANES, CON EL SELECTOR DE MES O AÑO.
- *
- * Vive aparte de `blocks.tsx` porque aquél es componente de SERVIDOR y
- * esto necesita estado. Es lo único que se movió: las tarjetas se pintan
- * igual que antes, con las mismas clases.
- *
- * ⚠️ El periodo viaja al detalle del plan por la URL (`?periodo=anual`)
- * y de ahí al CRM. No se guarda en ningún lado: las páginas de detalle
- * son estáticas —`dynamicParams = false`— así que la URL es lo único que
- * cruza. Y el CRM lo trata como una PROPUESTA: preselecciona el periodo
- * y deja cambiarlo. Lo que se cobra nunca sale de aquí, sale del
- * producto de Dodo.
- */
+import { promocionVigente } from './promociones-anuales';
+
+export function cicloInicial() {
+  const periodo = new URLSearchParams(location.search).get('periodo');
+  if (periodo === 'anual' || periodo === 'mensual') return periodo === 'anual';
+  try { return Boolean(promocionVigente(sessionStorage.getItem('pawwer:promocion-anual-reclamada'))); }
+  catch { return false; }
+}
 export default function PlanesConPeriodo({
   plans, locale, mostPopular, cta, priceUnit, priceUnitAnual,
   labelMensual, labelAnual, descuento, ahorroTexto, activationLabel,
@@ -36,8 +30,16 @@ export default function PlanesConPeriodo({
 }) {
   const [anual, setAnual] = useState(false);
 
+  const es = locale === 'es';
+  function elegir(valor: boolean) {
+    setAnual(valor);
+    const url = new URL(location.href);
+    url.searchParams.set('periodo', valor ? 'anual' : 'mensual');
+    history.replaceState(history.state, '', url);
+  }
   useEffect(() => {
-    const elegirAnual = () => setAnual(true);
+    setAnual(cicloInicial());
+    const elegirAnual = () => elegir(true);
     window.addEventListener('pawwer:promocion-anual-reclamada', elegirAnual);
     return () => window.removeEventListener('pawwer:promocion-anual-reclamada', elegirAnual);
   }, []);
@@ -45,26 +47,35 @@ export default function PlanesConPeriodo({
   return (
     <>
       <div className="plans__switch" role="group" aria-label={`${labelMensual} / ${labelAnual}`}>
-        <button type="button" className={anual ? '' : 'is-on'} aria-pressed={!anual} onClick={() => setAnual(false)}>
+        <button type="button" className={anual ? '' : 'is-on'} aria-pressed={!anual} onClick={() => elegir(false)}>
           {labelMensual}
         </button>
-        <button type="button" className={anual ? 'is-on' : ''} aria-pressed={anual} onClick={() => setAnual(true)}>
+        <button type="button" className={anual ? 'is-on' : ''} aria-pressed={anual} onClick={() => elegir(true)}>
           {labelAnual} <span className="plans__off">{descuento}</span>
         </button>
       </div>
 
-      <div className="plans">
-        {plans.map(plan => {
-          const featured = plan.slug === 'content_creator';
+      <p role="status" className="billing-note">{anual
+        ? (es ? 'Total en USD en un solo cargo anual. El 15% de descuento requiere renovación automática.' : 'Total in USD in one annual payment. The 15% discount requires automatic renewal.')
+        : (es ? 'Precio por mes en USD.' : 'Monthly price in USD.')}</p>
+      <div className="plan-groups">
+      {[true,false].map(creator => (
+        <section key={String(creator)} aria-labelledby={creator ? 'content-only' : 'with-crm'}>
+          <h3 id={creator ? 'content-only' : 'with-crm'}>{creator
+            ? (es ? 'Solo quiero crear contenido' : 'I only want to create content')
+            : (es ? 'Quiero gestionar marketing y ventas' : 'I want to manage marketing and sales')}</h3>
+          <div className="plans">
+        {plans.filter(p => (p.slug === 'content_creator') === creator).map(plan => {
+          const featured = plan.slug === 'escala';
           // El periodo se lleva en la dirección para que el detalle del
           // plan —y después el CRM— enseñen y cobren lo mismo que aquí.
-          const href = planHref(locale, plan.slug) + (anual ? '?periodo=anual' : '');
+          const href = planHref(locale, plan.slug) + (anual ? '?periodo=anual' : '?periodo=mensual');
           const precio = anual && plan.priceAnual ? plan.priceAnual : plan.price;
           const unidad = anual && plan.priceAnual ? priceUnitAnual : priceUnit;
           return (
             <article className={'plan' + (featured ? ' plan--featured' : '')} key={plan.slug} data-reveal>
               {featured && <span className="plan__banner">{mostPopular}</span>}
-              <h3>{plan.name}</h3>
+              <h4>{plan.name}</h4>
               <p className="plan__summary">{plan.summary}</p>
               <a className="plan__price" href={href}>{precio}<span>{unidad}</span></a>
               {/* Lo que se ahorra, en dinero. El porcentaje se compara;
@@ -81,6 +92,9 @@ export default function PlanesConPeriodo({
             </article>
           );
         })}
+          </div>
+        </section>
+      ))}
       </div>
     </>
   );

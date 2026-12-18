@@ -67,7 +67,7 @@ export default function PromocionAnual({ locale }: { locale: Locale }) {
           <p className={estilos.ceja}>{en ? 'Limited-time annual offer' : 'Oferta anual por tiempo limitado'}</p>
           <h2 id="promocion-anual-titulo">{halloween ? en ? 'Make the most of Halloween' : 'Aprovecha Halloween' : en ? 'A holiday gift for your business' : 'Un regalo de Navidad para tu negocio'}</h2>
           <p className={estilos.ahorro}>{en ? 'Save 25% versus monthly payments' : 'Ahorra 25% frente al pago mensual'}</p>
-          <p className={estilos.detalle}>{en ? 'Pay for 9 months and enjoy 12 on your first annual payment. Choose a plan and create your account to see the discount in Dodo’s secure checkout.' : 'Paga 9 meses y disfruta 12 en tu primer pago anual. Elige un plan y crea tu cuenta para ver el descuento en el checkout seguro de Dodo.'}</p>
+          <p className={estilos.detalle}>{en ? 'Pay for 9 months and enjoy 12 on your first annual payment. Choose a plan and create your account to see the discount at checkout.' : 'Paga 9 meses y disfruta 12 en tu primer pago anual. Elige un plan y crea tu cuenta para ver el descuento al confirmar el pago.'}</p>
           <p className={estilos.fecha}>{fecha} · {en ? 'Code' : 'Código'} <strong>{promocion.codigo}</strong></p>
           <button type="button" className={estilos.accion} onClick={reclamar}>{en ? 'Choose an annual plan' : 'Elegir plan anual'}</button>
           <button type="button" className={estilos.despues} onClick={cerrar}>{en ? 'Maybe later' : 'Ahora no'}</button>

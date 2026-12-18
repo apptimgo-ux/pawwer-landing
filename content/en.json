@@ -115,7 +115,7 @@
     {
       "slug": "escala",
       "name": "Scale",
-      "summary": "Extend your team's reach.",
+      "summary": "Automate follow-up, map lead sources and prepare quotes with up to 25 team members.",
       "inherits": "Everything in Essential, plus",
       "features": [
         {
@@ -293,28 +293,28 @@
     "back": "← Back to plans",
     "includesTitle": "What's included",
     "inheritsLabel": "Also includes everything in the previous plan.",
-    "trialTitle": "How the 7-day trial works",
+    "trialTitle": "Before you confirm",
     "trialLines": [
       {
-        "text": "The Content Creator trial includes its content tools and manual publishing. CRM plans get temporary access to Scale, or Enterprise if you choose that plan."
+        "text": "Eligible accounts get a 7-day trial. Without a trial, your first payment is due on confirmation."
       },
       {
-        "text": "You create your account in the CRM (crm.pawwerapp.com) and add your card in Dodo Payments' secure checkout. This site does not capture or store card data."
+        "text": "Creating an account is free. Check the amount and first payment date at registration."
       },
       {
-        "text": "Nothing is charged during the 7 days. If you don't cancel, your plan is charged in USD on day 8 and renews on the monthly or yearly billing cycle you selected."
+        "text": "The annual discount applies to a single payment with automatic renewal. Installments have a different price."
       },
       {
-        "text": "You can cancel your subscription at any time from the CRM. If you cancel before the 7 days end, no charge is made."
+        "text": "You can change or cancel your plan from your account."
       },
       {
-        "text": "Prices exclude tax: Dodo Payments, as PAWWER's authorized reseller, adds any applicable tax at checkout and you see it before paying. AI credits renew on the 1st of each month."
+        "text": "Prices exclude taxes. For payments in Mexican pesos, the amount may vary with the exchange rate."
       }
     ],
     "activationTitle": "In activation",
     "exclusionsTitle": "What the monthly fee does not cover",
-    "ctaTrial": "Start the 7-day trial",
-    "ctaCheckout": "Start the 7-day trial",
+    "ctaTrial": "Continue to CRM",
+    "ctaCheckout": "Continue to CRM",
     "ctaSales": "Talk to sales",
     "priceUnit": "USD / mo",
     "priceUnitAnual": "USD / year",
@@ -324,11 +324,11 @@
     {
       "type": "hero",
       "anchor": "",
-      "kicker": "HUELLA methodology · 25 years of experience",
-      "h1a": "Your AI marketing agency,",
-      "h1b": "right at your fingertips.",
-      "sub": "Create posts, images and videos; plan campaigns; and follow every lead with AI. Guided by HUELLA, a marketing methodology shaped by 25 years of experience.",
-      "ctaPrimary": "Start your 7-day trial",
+      "kicker": "PAWWER 2.0 · Marketing & CRM",
+      "h1a": "What happened to the leads",
+      "h1b": "from your ads?",
+      "sub": "See where conversations started, who’s handling them and what comes next to close the sale.",
+      "ctaPrimary": "See plans",
       "ctaSecondary": "Explore the process",
       "metaLeft": "Scroll to explore",
       "metaRight": "CRM / Marketing / Follow-up",
@@ -360,7 +360,7 @@
           "alt": "Product unboxing video concept for a campaign"
         }
       ],
-      "ctaNote": "From US$49/month · 7-day trial · cancel anytime"
+      "ctaNote": "Content from US$49/month · CRM from US$99/month"
     },
     {
       "type": "statement",
@@ -524,7 +524,7 @@
       "eyebrow": "Plans & pricing",
       "h2a": "Choose the pace",
       "h2b": "of your growth.",
-      "intro": "Choose content tools or a plan with CRM. A 7-day trial requires a card in Dodo Payments' secure checkout; nothing is charged until day 8. Pay yearly and you get twelve months with 15% off, in a single charge. Prices in USD, excluding taxes: Credits are shared across images and videos. As a guide: each image costs 10 credits, each standard video 60, and premium 20/30-sec commercials cost 500/750. You will see the exact cost before generating.",
+      "intro": "Prices in USD before tax. Check the currency, total and payment date in the CRM.",
       "priceUnit": "USD / mo",
       "mostPopular": "Recommended",
       "cta": "Get started",
@@ -557,7 +557,7 @@
         },
         {
           "lead": "",
-          "body": "This site does not capture card data: payment happens in Dodo Payments' secure checkout from the CRM, where Dodo adds any applicable tax, which is not included in the price. AI credits renew on the 1st of each month and do not roll over."
+          "body": "The CRM shows available payment options, such as Mercado Pago and PayPal. Prices exclude taxes. AI credits reset on the first of each month and do not roll over."
         }
       ]
     },
@@ -578,7 +578,7 @@
         },
         {
           "q": "Is there a free trial?",
-          "a": "Yes, 7 days. Content Creator trials include its content tools and manual publishing; CRM plans trial Scale, or Enterprise if you choose that plan. You register a card at the start and the first charge lands on day four. Cancel before that and nothing is charged. One trial per business."
+          "a": "Eligible accounts get a 7-day trial. Without a trial, your first payment is due on confirmation."
         },
         {
           "q": "Which social networks can I connect?",
@@ -610,7 +610,7 @@
         },
         {
           "q": "Who invoices me?",
-          "a": "Dodo Payments, PAWWER's merchant of record. If you enter your tax ID and company name at checkout, their invoice carries those details with the tax broken out. Your receipts live in the Dodo portal, which you reach from My business."
+          "a": "For billing questions, email cuentamelo@pawwerapp.com and indicate the payment method."
         }
       ]
     },

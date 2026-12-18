@@ -513,3 +513,22 @@
 .cta-fija a { display: flex; justify-content: center; align-items: center; min-height: 52px; border-radius: 14px; background: #FF5A3C; color: #fff; font-weight: 700; font-size: 16px; box-shadow: 0 10px 28px rgba(255, 90, 60, 0.38); text-decoration: none; }
 @media (max-width: 760px) { .cta-fija.visible { display: block; } }
 @media (max-width: 760px) { .pastilla-cookies { bottom: 76px !important; } }
+.billing-note {text-align:center;margin:-8px auto 28px;max-width:62ch; color:var(--ink-2);font-size:16px}
+.plan-groups {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px}
+.plan-groups > section {display:grid; grid-template-rows:subgrid; grid-row:span 2; gap:26px}
+.plan-groups h3 {font-size:clamp(18px,1.5vw,22px);line-height:1.25}
+.plan-groups .plans {grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.plan-groups section:first-child .plans {grid-template-columns:minmax(0,1fr)}
+.plan-groups .plan {min-width:0; padding:28px 18px}
+.plan-groups .plan__price {margin-top:14px}
+.plan-groups h4 {font-size:22px; line-height:1.2}
+.plan-groups .plan--featured {border-color:#ed5035;box-shadow:0 12px 35px #ff5a3c16}
+.plan-groups .plan__banner {border-radius:18px; background:#c93c23; color:white}
+.plan-groups .plan__price {font-size:clamp(27px,2.2vw,34px)}
+.plan-groups .plan__summary {min-height:6em;line-height:1.5}
+.plan-groups .plan .btn {justify-content:center;text-align:center}
+.plan-groups .plan__price span {display:block;flex-basis:100%}
+.plan-groups .plan__ahorro {color:#a43320}
+.pricing .plans__switch button {min-height:44px}
+@media(max-width:1150px){.plan-groups {grid-template-columns:1fr;gap:38px}.plan-groups > section{display:block}.plan-groups h3{margin-bottom:24px}.plan-groups section:first-child .plan__summary{min-height:0}.plan-groups section:first-child .plan__list{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.plan-groups .plans,.plan-groups section:first-child .plan__list{grid-template-columns:1fr}.plan-groups .plans{gap:28px}.plan-groups .plan__summary{min-height:0}.plan-groups .plan__price{font-size:32px}}

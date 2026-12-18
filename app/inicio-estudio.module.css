@@ -89,3 +89,16 @@
 @media (max-width: 600px) {
   .masGrid { grid-template-columns: 1fr; }
 }
+
+.recorrido {position:relative; z-index:1; width:min(1180px,92%); margin:32px auto; display:grid; grid-template-columns:1.8fr 1fr; gap:clamp(18px,3vw,44px); align-items:center; text-align:left; scroll-margin-top:90px}
+.recorrido figure {margin:0; min-width:0}
+.recorrido img {width:100%; height:auto; display:block; border-radius:16px; box-shadow:0 14px 48px #0004}
+.recorrido figcaption {font-size:13px; color:white; margin-top:10px}
+.recorrido > div {background:#181923f5; border:1px solid #ffffff29; border-radius:22px; padding:clamp(14px,1.6vw,24px)}
+.recorrido [role=group] {display:flex; flex-wrap:wrap; gap:6px}
+.recorrido button {cursor:pointer; font:inherit; font-size:14px; font-weight:600; color:white; background:#343641; border:none; border-radius:24px; padding:10px 12px; min-height:44px}
+.recorrido button[aria-pressed=true] {background:#cd4026}
+.recorrido ol {margin:0; list-style:none; padding:0}
+.recorrido li {font-size:17px; line-height:1.4; margin-top:15px; color:#fff}
+.recorrido small {display:block; color:#ff9983; font-size:13px; font-weight:600}
+@media(max-width:900px){.recorrido{grid-template-columns:1fr}.recorrido button{font-size:13px;padding:8px}.recorrido > div{padding:14px}}

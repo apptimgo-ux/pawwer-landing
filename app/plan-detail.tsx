@@ -35,7 +35,7 @@ export default function PlanDetail({ locale, slug }: { locale: Locale; slug: str
   // El precio y el botón salen de un componente de cliente: el periodo
   // (mes o año) viaja en la dirección y esta página es estática.
   const precioYCta = (
-    <PrecioDelPlan
+    <PrecioDelPlan en={locale === 'en'}
       precio={plan.price}
       precioAnual={plan.priceAnual}
       ahorro={plan.ahorroAnual}
@@ -84,7 +84,7 @@ export default function PlanDetail({ locale, slug }: { locale: Locale; slug: str
           </section>
         )}
 
-        <PrecioDelPlan
+        <PrecioDelPlan en={locale === 'en'}
           sinPrecio
           precio={plan.price}
           precioAnual={plan.priceAnual}

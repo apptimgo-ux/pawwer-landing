@@ -235,6 +235,17 @@ function FondoCreativo() {
 
 export function HeroeEstudio({ locale }: { locale: Locale }) {
   const h = content[locale].blocks.find(b => b.type === 'hero') as Heroe | undefined;
+  const [industry, selectIndustry] = useState(0);
+  const es = locale === 'es';
+  const examples = es ? [
+    ['Inmobiliaria', 'Departamento en venta', '¿Puedo visitarlo el sábado?', 'Agenda la visita con el asesor.'],
+    ['Autos', 'SUV en exhibición', '¿Cuánto necesito de enganche?', 'Envía la cotización y acuerda una prueba de manejo.'],
+    ['Restaurante', 'Cena para grupos', '¿Tienen lugar para ocho?', 'Confirma la hora y reserva la mesa.'],
+  ] : [
+    ['Real estate', 'Apartment for sale', 'Can I see it on Saturday?', 'Schedule a tour with the agent.'],
+    ['Cars', 'SUV on display', 'How much is the down payment?', 'Send a quote and arrange a test drive.'],
+    ['Restaurant', 'Group dinner', 'Do you have room for eight?', 'Confirm the time and book the table.'],
+  ];
   if (!h) return null;
   return (
     <section className={`band band--dark ${estilos.heroe}`}>
@@ -245,12 +256,24 @@ export function HeroeEstudio({ locale }: { locale: Locale }) {
         <p className={estilos.lead}>{h.sub}</p>
         <div className={estilos.acciones}>
           <a className="btn btn--solid btn--coral" href="#planes">{h.ctaPrimary}</a>
-          <a className={estilos.sello} href="#planes" aria-label={locale === 'en' ? 'Explore plans with a 7-day free trial' : 'Ver planes con 7 días de prueba gratis'}>
-            <Image src={`/promociones/sello-prueba-7-dias-${locale}.png`} alt={locale === 'en' ? '7 day free trial' : '7 días de prueba gratis'} width={96} height={96} sizes="96px" />
-          </a>
-          {h.ctaSecondary && <a className={estilos.secundario} href="#soluciones">{h.ctaSecondary}</a>}
+          {h.ctaSecondary && <a className={estilos.secundario} href="#recorrido">{h.ctaSecondary}</a>}
         </div>
         {h.ctaNote && <p className={estilos.nota}>{h.ctaNote}</p>}
+      </div>
+      <div className={estilos.recorrido} id="recorrido">
+        <figure>
+          <Image src="/novedades/pawwer-2-0/inicio-demo.jpg" width={1440} height={590} priority sizes="(max-width: 850px) 94vw, 60vw" alt={es ? 'Inicio de PAWWER 2.0 con conversaciones, citas y oportunidades' : 'PAWWER 2.0 home with conversations, appointments and opportunities in Spanish'} />
+          <figcaption>{es ? 'Inicio de PAWWER 2.0 · Demostración' : 'PAWWER 2.0 home · Demo in Spanish'}</figcaption>
+        </figure>
+        <div>
+          <div role="group" aria-label={es ? 'Ejemplo por industria' : 'Industry example'}>
+            {examples.map(([name],i)=><button type="button" key={name} aria-pressed={industry===i} onClick={()=>selectIndustry(i)}>{name}</button>)}
+          </div>
+          <ol aria-live="polite" aria-atomic="true">
+            {(es ? ['Anuncio','Conversación','Siguiente paso'] : ['Ad','Conversation','Next step']).map((title,i)=>
+              <li key={title}><small>{title}</small>{examples[industry][i+1]}</li>)}
+          </ol>
+        </div>
       </div>
       <CarruselEstilos locale={locale} />
       <span className={estilos.creditoVideo}>{locale === 'en' ? 'Video generated with Pawwer' : 'Video generado con Pawwer'}</span>

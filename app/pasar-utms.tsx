@@ -59,13 +59,21 @@ export default function PasarUtms() {
 
     const alClic = (e: MouseEvent) => {
       const a = (e.target as HTMLElement)?.closest?.('a') as HTMLAnchorElement | null;
+      if (a?.matches('.lang-switch, .plan-detail .back') && a.origin === location.origin) {
+        const periodo = new URL(location.href).searchParams.get('periodo');
+        if (periodo === 'anual' || periodo === 'mensual') {
+          const traduccion = new URL(a.href);
+          traduccion.searchParams.set('periodo', periodo);
+          a.href = traduccion.href;
+        }
+      }
       if (!a || !/^https:\/\/crm\.pawwerapp\.com/.test(a.href)) return;
       const datos = { ...(leer()?.datos || {}), ...nuevos };
       const destino = new URL(a.href);
       let codigoReclamado: string | null = null;
       try { codigoReclamado = sessionStorage.getItem('pawwer:promocion-anual-reclamada'); } catch { /* sin almacenamiento */ }
       const promocion = promocionVigente(codigoReclamado);
-      if (promocion && !destino.searchParams.has('convenio')) {
+      if (promocion && destino.searchParams.get('periodo') !== 'mensual' && !destino.searchParams.has('convenio')) {
         destino.searchParams.set('promo', promocion.codigo);
         destino.searchParams.set('periodo', 'anual');
       }

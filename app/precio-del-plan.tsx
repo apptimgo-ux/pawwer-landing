@@ -2,29 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { promocionVigente } from './promociones-anuales';
+import { cicloInicial } from './planes-con-periodo';
 
-/**
- * EL PRECIO Y EL BOTÓN DEL DETALLE DE UN PLAN, SEGÚN MES O AÑO.
- *
- * Las páginas de detalle son ESTÁTICAS (`dynamicParams = false`), así que
- * el periodo no puede venir del servidor: llega en la dirección
- * (`?periodo=anual`) desde la tarjeta de precios y se lee aquí.
- *
- * ⚠️ Arranca en mensual y corrige después de montar, a propósito. El HTML
- * que se genera una sola vez es el mensual, y si se leyera la dirección
- * durante el render el servidor y el navegador pintarían cosas distintas
- * —error de hidratación—. Un parpadeo en el precio es mejor que una
- * página rota, y solo lo ve quien llegó pidiendo el anual.
- *
- * El periodo sigue viaje al CRM en el enlace. Allá es una PROPUESTA: se
- * preselecciona y se puede cambiar. Lo que se cobra sale del producto de
- * Dodo, nunca de esta URL.
- */
 export default function PrecioDelPlan({
-  precio, precioAnual, ahorro, unidad, unidadAnual, ahorroTexto,
+  en, precio, precioAnual, ahorro, unidad, unidadAnual, ahorroTexto,
   href, etiqueta, hrefVentas, etiquetaVentas, sinPrecio = false,
 }: {
+  en: boolean;
   precio: string;
   precioAnual: string;
   ahorro: string;
@@ -38,20 +22,11 @@ export default function PrecioDelPlan({
   /** El CTA repetido al pie: los mismos botones, sin repetir el precio. */
   sinPrecio?: boolean;
 }) {
-  const [anual, setAnual] = useState(false);
-
-  useEffect(() => {
-    try {
-      const reclamada = sessionStorage.getItem('pawwer:promocion-anual-reclamada');
-      setAnual(new URLSearchParams(window.location.search).get('periodo') === 'anual' || Boolean(promocionVigente(reclamada)));
-    } catch {
-      // Sin `location` legible se queda en mensual, que es lo que ya se pintó.
-    }
-  }, []);
-
+  const [anual, setAnual] = useState<boolean | null>(null);
+  useEffect(() => { setAnual(cicloInicial()); }, []);
+  if (anual === null) return <div aria-busy="true" style={{minHeight: 64}} />;
   const conAnual = anual && Boolean(precioAnual);
-  // El CRM lee `periodo` de la dirección y preselecciona ese periodo.
-  const hrefFinal = conAnual ? `${href}${href.includes('?') ? '&' : '?'}periodo=anual` : href;
+  const hrefFinal = href + (href.includes('?') ? '&' : '?') + 'periodo=' + (conAnual ? 'anual' : 'mensual');
 
   return (
     <>
@@ -61,6 +36,7 @@ export default function PrecioDelPlan({
             {conAnual ? precioAnual : precio}
             <span>{conAnual ? unidadAnual : unidad}</span>
           </div>
+          {conAnual && <p>{en ? 'One annual payment with automatic renewal, before tax.' : 'Un cargo anual con renovación automática, antes de impuestos.'}</p>}
           {conAnual && ahorro && (
             <p className="plan__ahorro">{ahorroTexto.replace('{0}', ahorro)}</p>
           )}
