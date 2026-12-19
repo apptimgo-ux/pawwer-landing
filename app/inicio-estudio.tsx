@@ -235,6 +235,7 @@ function FondoCreativo() {
 
 export function HeroeEstudio({ locale }: { locale: Locale }) {
   const h = content[locale].blocks.find(b => b.type === 'hero') as Heroe | undefined;
+  const [inbox, showInbox] = useState(false);
   const [industry, selectIndustry] = useState(0);
   const es = locale === 'es';
   const examples = es ? [
@@ -262,8 +263,16 @@ export function HeroeEstudio({ locale }: { locale: Locale }) {
       </div>
       <div className={estilos.recorrido} id="recorrido">
         <figure>
+          {inbox ? <Image src="/novedades/pawwer-2-0/conversaciones-demo.jpg" width={840} height={618} sizes="(max-width: 900px) 94vw, 60vw" alt={es ? 'Conversación de Instagram con el responsable de seguimiento visible a la derecha' : 'Instagram conversation with the follow-up owner on the right'} /> :
           <Image src="/novedades/pawwer-2-0/inicio-demo.jpg" width={1440} height={590} priority sizes="(max-width: 850px) 94vw, 60vw" alt={es ? 'Inicio de PAWWER 2.0 con conversaciones, citas y oportunidades' : 'PAWWER 2.0 home with conversations, appointments and opportunities in Spanish'} />
-          <figcaption>{es ? 'Inicio de PAWWER 2.0 · Demostración' : 'PAWWER 2.0 home · Demo in Spanish'}</figcaption>
+          }
+          <figcaption>
+            <div role="group" aria-label={es ? 'Pantallas de demostración' : 'Demo screens'}>
+              <button type="button" aria-pressed={!inbox} onClick={()=>showInbox(false)}>{es ? 'Inicio' : 'Home'}</button>
+              <button type="button" aria-pressed={inbox} onClick={()=>showInbox(true)}>{es ? 'Conversaciones' : 'Inbox'}</button>
+            </div>
+            {es ? 'PAWWER 2.0 · Demostración' : 'PAWWER 2.0 · Demo in Spanish'}
+          </figcaption>
         </figure>
         <div>
           <div role="group" aria-label={es ? 'Ejemplo por industria' : 'Industry example'}>
