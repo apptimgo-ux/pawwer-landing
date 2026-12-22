@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: plan.summary,
     alternates: {
       canonical: `/planes/${slug}`,
-      languages: { 'es-MX': `/planes/${slug}`, en: `/en/plans/${slug}` },
+      languages: { 'es-MX': `/planes/${slug}`, en: `/en/plans/${slug}`, 'x-default': `/planes/${slug}` },
     },
     openGraph: { type: 'website', locale: 'es_MX', url: `/planes/${slug}`, siteName: 'PAWWER', title, description: plan.summary, images: ['/hero.jpg'] },
   };

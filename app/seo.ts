@@ -97,12 +97,6 @@ function oferta(slug: string, locale: 'es' | 'en') {
     url: abs(locale === 'es' ? `/planes/${slug}` : `/en/plans/${slug}`),
     price: numero,
     priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    // ⚠️ `valueAddedTaxIncluded: false` porque los precios de PAWWER NO
-    // llevan impuesto dentro (decision del 13 de septiembre de 2026, y
-    // los tres productos de Dodo van con `tax_inclusive` apagado). Un
-    // resultado de busqueda que ensena $89 con impuesto incluido es un
-    // precio que no existe.
     priceSpecification: {
       '@type': 'UnitPriceSpecification',
       price: numero,
@@ -184,10 +178,10 @@ export function grafoDePlan(locale: 'es' | 'en', slug: string) {
       organizacion(),
       migas(locale, slug),
       {
-        '@type': 'Product',
+        ...aplicacion(locale),
+        '@id': abs(locale === 'es' ? `/planes/${slug}#software` : `/en/plans/${slug}#software`),
         name: `PAWWER ${plan?.name || slug}`,
         description: plan?.summary || '',
-        brand: { '@id': `${SITE_URL}/#organizacion` },
         url: abs(locale === 'es' ? `/planes/${slug}` : `/en/plans/${slug}`),
         offers: oferta(slug, locale),
       },

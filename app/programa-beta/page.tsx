@@ -5,7 +5,7 @@ import { programaBeta } from '../legal-docs';
 export const metadata: Metadata = {
   title: 'Programa beta | PAWWER',
   description: 'Las reglas de la beta de PAWWER: entras con un código, sin tarjeta, y al terminar eliges tu plan.',
-  alternates: { canonical: '/programa-beta', languages: { 'es-MX': '/programa-beta', en: '/en/beta-program' } },
+  alternates: { canonical: '/programa-beta', languages: { 'es-MX': '/programa-beta', en: '/en/beta-program', 'x-default': '/programa-beta' } },
 };
 
 export default function Page() {

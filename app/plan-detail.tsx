@@ -1,3 +1,4 @@
+import { SolutionLinks } from './solution-view';
 import { Check } from 'lucide-react';
 import PrecioDelPlan from './precio-del-plan';
 import { Header, Footer } from './site-ui';
@@ -57,6 +58,7 @@ export default function PlanDetail({ locale, slug }: { locale: Locale; slug: str
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1>{plan.name}</h1>
         <p className="plan-detail__summary">{plan.summary}</p>
+        <noscript><p>{plan.price} {c.priceUnit}</p></noscript>
         {precioYCta}
 
         <section className="plan-detail__block">
@@ -97,6 +99,7 @@ export default function PlanDetail({ locale, slug }: { locale: Locale; slug: str
           hrefVentas={contact.plan(plan.name)}
           etiquetaVentas={c.ctaSales}
         />
+        <SolutionLinks locale={locale} />
       </main>
       <Footer locale={locale} homeHref={homeHref} />
     </>

@@ -1,3 +1,4 @@
+import { SolutionLinks } from './solution-view';
 import { Header, Footer } from './site-ui';
 import { BlockList } from './blocks';
 import { type Locale } from './site-content';
@@ -26,6 +27,7 @@ export default function Landing({ locale }: { locale: Locale }) {
         <HeroeEstudio locale={locale} />
         <DetalleEstudio locale={locale} />
         <PawwerEsMas locale={locale} />
+        <SolutionLinks locale={locale} />
         <BlockList locale={locale} omitirHero afterHero={<GeneratedGallery locale={locale} videos={[1, 2, 5].map((index, i) => ({ src: `/videos/pawwer-example-${String(index).padStart(2, '0')}.mp4`, title: `Video ${i + 1}` }))} />} afterShowcase={<PawrtnerExplorer locale={locale} />} />
       </main>
       <Footer locale={locale} homeHref={homeHref} />
