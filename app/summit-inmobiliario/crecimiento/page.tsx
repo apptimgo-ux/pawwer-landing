@@ -25,7 +25,7 @@ checkout.searchParams.set('utm_content', 'detalle_plan_crecimiento');
 export default function SummitCrecimiento() {
   return (
     <>
-      <Header locale="es" homeHref="/summit-inmobiliario" altHref="/summit-inmobiliario" />
+      <Header locale="es" homeHref="/" altHref="/en" />
       <main id="contenido" className={styles.page}>
         <a className={styles.back} href="/summit-inmobiliario"><ArrowLeft size={16} /> Volver a la página del Summit</a>
         <section className={styles.hero} aria-labelledby="summit-plan-title">
@@ -70,7 +70,7 @@ export default function SummitCrecimiento() {
           </div>
         </section>
       </main>
-      <Footer locale="es" homeHref="/summit-inmobiliario" />
+      <Footer locale="es" homeHref="/" />
     </>
   );
 }

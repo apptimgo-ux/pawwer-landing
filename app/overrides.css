@@ -370,14 +370,14 @@
   display: inline-flex; align-items: center; gap: 7px;
   padding: 9px 18px; border-radius: 999px; border: 0; cursor: pointer;
   font-family: var(--font-sans); font-size: 14px; font-weight: 700;
-  background: transparent; color: var(--muted);
+  background: transparent; color: #60616e;
   transition: background .18s ease, color .18s ease;
 }
 .plans__switch button.is-on { background: var(--ink); color: var(--paper); }
 .plans__off {
   padding: 2px 7px; border-radius: 999px;
   font-size: 11px; font-weight: 800; letter-spacing: 0.01em;
-  background: var(--accent); color: #fff;
+  background: #c03920; color: #fff;
 }
 .plans__switch button.is-on .plans__off { background: var(--paper); color: var(--ink); }
 .plan__ahorro { font-size: 12.5px; font-weight: 700; color: var(--accent); margin: 0 0 4px; }
@@ -495,8 +495,8 @@
 .site-footer__redes a:hover { color: #fff; border-color: #fff; }
 
 /* Conversión desde anuncios (8 de octubre de 2026). */
-.btn--coral { background: #FF5A3C !important; border-color: #FF5A3C !important; color: #fff !important; box-shadow: 0 8px 24px rgba(255, 90, 60, 0.32); }
-.btn--coral:hover { background: #e84a2d !important; border-color: #e84a2d !important; }
+.btn--coral { background: #c03920 !important; border-color: #c03920 !important; color: #fff !important; box-shadow: 0 8px 24px rgba(255, 90, 60, 0.32); }
+.btn--coral:hover { background: #a6301d !important; border-color: #a6301d !important; }
 .hero__nota { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--muted, #5c6170); }
 .hero__actions { align-items: center; flex-wrap: wrap; }
 .hero__sello-prueba { display: inline-flex; flex: 0 0 112px; width: 112px; border-radius: 50%; }

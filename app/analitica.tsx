@@ -55,6 +55,10 @@ export default function Analitica() {
     // Clics a la app (crear cuenta, elegir plan): la conversión que importa.
     const alClic = (e: MouseEvent) => {
       const a = (e.target as HTMLElement)?.closest?.('a');
+      const card = a?.closest<HTMLElement>('article[data-plan]');
+      if (card && a && new URL(a.href).origin === location.origin) {
+        medir('select_plan', { plan_id: card.dataset.plan, period: card.dataset.period, locale: card.dataset.lang, placement: 'home_plans' });
+      }
       if (a && /crm\.pawwerapp\.com/.test(a.href)) {
         const plan = new URL(a.href).searchParams.get('plan') || '';
         medir('ir_a_la_app', { plan, texto: (a.textContent || '').trim().slice(0, 60) });

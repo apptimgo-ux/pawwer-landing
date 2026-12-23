@@ -230,7 +230,7 @@ a:focus-visible, button:focus-visible {
 .pawrtner__details { position: absolute; bottom: 0; left: 0; width: min(340px, 88%); padding: 20px 24px; border-radius: 14px; background: #faf9f6; box-shadow: 0 12px 40px #0002; }
 .pawrtner__details h3 { margin: 0; color: #183a44; font-size: 22px; }
 .pawrtner__description { margin-top: 6px; color: #4b6268; font-size: 14px; }
-.pawrtner__identity { margin-top: 8px; color: #647a80; font-size: 12px; }
+.pawrtner__identity { margin-top: 8px; color: #53666b; font-size: 12px; }
 .pawrtner__rail { position: relative; grid-column: 1; grid-row: 2; margin: 0; gap: 10px; }
 .pawrtner button { font-family: inherit; }
 .pawrtner__choice { flex-basis: 105px; background: #ffffff08; border-color: #ffffff30; text-align: center; padding: 8px; }

@@ -1,3 +1,4 @@
+import { solutions, solutionPath } from '../solutions';
 import { content, PLAN_SLUGS, siteSettings, EMAIL, CRM_URL } from '../site-content';
 import { SITE_URL } from '../seo';
 
@@ -62,7 +63,8 @@ aplicación en el teléfono.
 ## Planes y precios
 
 Los precios NO incluyen impuesto: se suma en el checkout según el país.
-Prueba de 7 días con tarjeta; el primer cobro sale el octavo día.
+La prueba de 7 días está sujeta a elegibilidad. Sin prueba, se cobra al confirmar.
+El descuento anual requiere un solo pago con renovación automática. No aplica a meses sin intereses.
 
 ${planes}
 
@@ -99,6 +101,10 @@ Dicho aquí para que nadie lo prometa por PAWWER:
 ## Preguntas frecuentes
 
 ${preguntas}
+
+## Soluciones
+
+${solutions.map(item => `- [${item.es.title}](${SITE_URL}${solutionPath(item, "es")})`).join("\n")}
 
 ## Enlaces
 

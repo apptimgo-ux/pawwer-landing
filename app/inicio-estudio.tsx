@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { MessageSquare, Bot, CalendarDays, Workflow, ChartNoAxesCombined, Compass, Check } from 'lucide-react';
+import { MessageSquare, Bot, CalendarDays, Workflow, ChartNoAxesCombined, Compass, Check, Pause, Play } from 'lucide-react';
 import { AI_DISCLAIMER } from './aiDisclaimer';
 import { content, type Locale } from './site-content';
 import estilos from './inicio-estudio.module.css';
@@ -42,7 +42,7 @@ const MUESTRAS: MuestraCarrusel[] = [
     imageEn: `/estilos/en/${id}.webp`,
     video: `/estilos/${id}.mp4`,
   })),
-  { id: 'real-estate', titulo: ['Bienes raíces', 'Real estate'], image: '/img/pawwer-generated-luna.png', video: '/summit-inmobiliario/assets/summit-real-estate-hero-16x9.mp4' },
+  { id: 'real-estate', titulo: ['Bienes raíces', 'Real estate'], image: '/img/pawwer-generated-luna.webp', video: '/summit-inmobiliario/assets/summit-real-estate-hero-16x9.mp4' },
   { id: 'producto', titulo: ['Productos', 'Products'], image: '/estilos/food_promo.webp', video: '/estilos/food_promo.mp4' },
   { id: 'avatar', titulo: ['AI Avatar', 'AI Avatar'], image: '/img/portrait-autos-cliente.png' },
   { id: 'ugc', titulo: ['UGC', 'UGC'], image: '/img/inmobiliaria-entrega-llaves-portrait.png' },
@@ -195,7 +195,7 @@ function CarruselEstilos({ locale }: { locale: Locale }) {
           const distancia = (indice - actual + MUESTRAS.length + Math.floor(MUESTRAS.length / 2)) % MUESTRAS.length - Math.floor(MUESTRAS.length / 2);
           return (
             <div key={muestra.id} className={estilos.posicion} data-offset={Math.max(-3, Math.min(3, distancia))} aria-hidden={Math.abs(distancia) > 2}>
-              <Muestra muestra={muestra} activa={Math.abs(distancia) <= 1} locale={locale} />
+              {Math.abs(distancia) <= 3 && <Muestra muestra={muestra} activa={Math.abs(distancia) <= 1} locale={locale} />}
             </div>
           );
         })}
@@ -205,32 +205,29 @@ function CarruselEstilos({ locale }: { locale: Locale }) {
   );
 }
 
-function FondoCreativo() {
-  const fondo = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const root = fondo.current;
-    if (!root) return;
-    const video = root.querySelector('video');
-    if (!video) return;
-    video.play().catch(() => { /* El video es muted/autoplay; el navegador puede requerir su política local. */ });
-    return () => video.pause();
-  }, []);
-
-  return (
-    <div ref={fondo} className={estilos.heroeFondo} aria-hidden="true">
-      <video
-        className={estilos.fondoVideo}
-        src="/videos/hero-pawwer-cliente.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        tabIndex={-1}
-      />
+function FondoCreativo({ locale }: { locale: Locale }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const es = locale === 'es';
+  function toggle() {
+    const el = video.current;
+    if (!el) return;
+    if (!el.paused) return el.pause();
+    if (!el.src) el.src = '/videos/hero-pawwer-cliente.mp4';
+    el.play().catch(() => setPlaying(false));
+  }
+  return <>
+    <div className={estilos.heroeFondo} aria-hidden="true">
+      <Image src="/videos/hero-pawwer-cliente.webp" alt="" priority fetchPriority="high" unoptimized fill className={estilos.fondoVideo} />
+      <video ref={video} className={estilos.fondoVideo} style={{ position: 'absolute', inset: 0 }}
+        muted loop playsInline preload="none" tabIndex={-1}
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
     </div>
-  );
+    <button className={estilos.controlFondo} type="button" onClick={toggle}
+      aria-label={playing ? (es ? 'Pausar fondo' : 'Pause background') : (es ? 'Animar fondo' : 'Play background')}>
+      {playing ? <Pause size={16} /> : <Play size={16} />}
+    </button>
+  </>;
 }
 
 export function HeroeEstudio({ locale }: { locale: Locale }) {
@@ -250,7 +247,7 @@ export function HeroeEstudio({ locale }: { locale: Locale }) {
   if (!h) return null;
   return (
     <section className={`band band--dark ${estilos.heroe}`}>
-      <FondoCreativo />
+      <FondoCreativo locale={locale} />
       <div className={`wrap ${estilos.heroeTexto}`}>
         {h.kicker && <p className={estilos.kicker}><i /> {h.kicker}</p>}
         <h1>{h.h1a} <span className={estilos.acento}>{h.h1b}</span></h1>

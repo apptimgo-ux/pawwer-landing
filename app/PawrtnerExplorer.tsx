@@ -10,7 +10,7 @@ const PAWRtners = [
   { id: 'doctor-giraffe', image: 'doctor-giraffe.png', name: { es: 'Doctora jirafa', en: 'Doctor Giraffe' }, description: { es: 'Una presencia profesional para comunicar servicios de salud.', en: 'A professional presence for communicating healthcare services.' } },
   { id: 'doctor-wolf', image: 'doctor-wolf.png', name: { es: 'Doctor lobo', en: 'Doctor Wolf' }, description: { es: 'Confianza y claridad para conversaciones sobre salud.', en: 'A confident, clear voice for healthcare conversations.' } },
   { id: 'executive-bulldog', image: 'executive-bulldog.png', name: { es: 'Bulldog ejecutivo', en: 'Executive Bulldog' }, description: { es: 'Una imagen firme y accesible para tu negocio.', en: 'A confident, approachable face for your business.' } },
-  { id: 'executive-wolf', image: 'executive-wolf.png', name: { es: 'Lobo ejecutivo', en: 'Executive Wolf' }, description: { es: 'Profesionalismo cercano para representar tu marca.', en: 'Approachable professionalism to represent your brand.' } },
+  { id: 'executive-wolf', image: 'executive-wolf.webp', name: { es: 'Lobo ejecutivo', en: 'Executive Wolf' }, description: { es: 'Profesionalismo cercano para representar tu marca.', en: 'Approachable professionalism to represent your brand.' } },
   { id: 'zebra-strategist', image: 'zebra-strategist.png', name: { es: 'Cebra estratega', en: 'Zebra Strategist' }, description: { es: 'Ideas claras y una mirada estratégica para tu contenido.', en: 'Clear ideas and a strategic point of view for your content.' } },
 ];
 

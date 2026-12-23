@@ -81,7 +81,7 @@ export function LandingImageCarousel({ images, locale, format = 'wide' }: {
       aria-label={locale === 'es' ? 'Muestras visuales de PAWWER' : 'PAWWER visual examples'}
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
       <div className="landing-carousel__stage" aria-live="polite">
-        <button type="button" className="landing-carousel__open" onClick={() => setExpanded(true)} aria-label={`${locale === 'es' ? 'Ampliar' : 'Expand'}: ${current.label}`}>
+        <button type="button" className="landing-carousel__open" onClick={() => setExpanded(true)} aria-label={`${locale === 'es' ? 'Ver en grande' : 'View larger'}: ${current.label}`}>
           <img key={current.src} src={current.src} alt={current.alt} className="landing-carousel__image" />
           <span className="landing-carousel__zoom"><Maximize2 size={16} />{locale === 'es' ? 'Ver en grande' : 'View larger'}</span>
         </button>

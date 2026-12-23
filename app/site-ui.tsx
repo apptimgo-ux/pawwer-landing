@@ -43,7 +43,7 @@ export function Footer({ locale, homeHref, draft, crmUrl = CRM_URL }: { locale: 
   const planes = current.plans;
   return (
       <footer className="site-footer">
-        <div className="wrap site-footer__disclaimer"><p>{AI_DISCLAIMER[locale].landing} <a href={`https://crm.pawwerapp.com/legal/contenido-ia?lang=${locale}`}>{AI_DISCLAIMER[locale].more}</a></p></div>
+        <div className="wrap site-footer__disclaimer"><p>{AI_DISCLAIMER[locale].landing} <a href={`https://crm.pawwerapp.com/legal/contenido-ia?lang=${locale}`}>{locale === 'es' ? 'Aviso sobre contenido generado con IA' : 'AI-generated content disclosure'}</a></p></div>
       {/*
         Los enlaces a los planes viven en el PIE, no solo en la seccion de
         precios, y es a proposito. Hasta el 28 de septiembre de 2026 las
@@ -65,6 +65,7 @@ export function Footer({ locale, homeHref, draft, crmUrl = CRM_URL }: { locale: 
       </div>
       <div className="wrap site-footer__inner">
         <a href={homeHref} className="brand" aria-label="PAWWER">pawwer<PawPrint aria-hidden strokeWidth={2.25} /></a>
+        <a href={locale === 'es' ? '/distribuidores' : '/en/distributors'}>{locale === 'es' ? 'Distribuidores' : 'Distributors'}</a>
         <a href={t.privacyHref}>{t.privacy}</a>
         {t.terms && t.termsHref && <a href={t.termsHref}>{t.terms}</a>}
         {t.refunds && t.refundsHref && <a href={t.refundsHref}>{t.refunds}</a>}

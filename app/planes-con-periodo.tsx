@@ -13,7 +13,7 @@ export function cicloInicial() {
   catch { return false; }
 }
 export default function PlanesConPeriodo({
-  plans, locale, mostPopular, cta, priceUnit, priceUnitAnual,
+  plans, locale, mostPopular, priceUnit, priceUnitAnual,
   labelMensual, labelAnual, descuento, ahorroTexto, activationLabel,
 }: {
   plans: Plan[];
@@ -56,7 +56,7 @@ export default function PlanesConPeriodo({
       </div>
 
       <p role="status" className="billing-note">{anual
-        ? (es ? 'Total en USD en un solo cargo anual. El 15% de descuento requiere renovación automática.' : 'Total in USD in one annual payment. The 15% discount requires automatic renewal.')
+        ? (es ? 'Total en USD en un solo cargo anual. El 15% de descuento requiere renovación automática y no aplica a meses sin intereses.' : 'Total in USD in one annual payment. The 15% discount requires automatic renewal and excludes interest-free installments.')
         : (es ? 'Precio por mes en USD.' : 'Monthly price in USD.')}</p>
       <div className="plan-groups">
       {[true,false].map(creator => (
@@ -73,7 +73,7 @@ export default function PlanesConPeriodo({
           const precio = anual && plan.priceAnual ? plan.priceAnual : plan.price;
           const unidad = anual && plan.priceAnual ? priceUnitAnual : priceUnit;
           return (
-            <article className={'plan' + (featured ? ' plan--featured' : '')} key={plan.slug} data-reveal>
+            <article data-plan={plan.slug} data-period={anual ? 'anual' : 'mensual'} data-lang={locale} className={'plan' + (featured ? ' plan--featured' : '')} key={plan.slug} data-reveal>
               {featured && <span className="plan__banner">{mostPopular}</span>}
               <h4>{plan.name}</h4>
               <p className="plan__summary">{plan.summary}</p>
@@ -83,7 +83,7 @@ export default function PlanesConPeriodo({
               {anual && plan.ahorroAnual && (
                 <p className="plan__ahorro">{ahorroTexto.replace('{0}', plan.ahorroAnual)}</p>
               )}
-              <a className={'btn btn--coral'} href={href}>{cta}</a>
+              <a className={'btn btn--coral'} href={href}>{es ? 'Ver plan' : 'View plan'} {plan.name}</a>
               <p className="plan__inherits">{plan.inherits}</p>
               <ul className="plan__list">
                 {plan.features.map(f => <li key={f.text}><Check size={15} />{f.text}</li>)}

@@ -102,3 +102,5 @@
 .recorrido li {font-size:17px; line-height:1.4; margin-top:15px; color:#fff}
 .recorrido small {display:block; color:#ff9983; font-size:13px; font-weight:600}
 @media(max-width:900px){.recorrido{grid-template-columns:1fr}.recorrido button{font-size:13px;padding:8px}.recorrido > div{padding:14px}}
+
+.controlFondo { position:absolute; z-index:3; right:12px; bottom:10px; display:grid; place-items:center; width:40px; height:40px; border:1px solid #ffffff66; border-radius:50%; background:#14151ece; color:white; cursor:pointer; }

@@ -6,17 +6,7 @@ import { AI_DISCLAIMER } from './aiDisclaimer';
 import type { Locale } from './site-content';
 import estilos from './generated-gallery.module.css';
 
-/**
- * «Generados por Pawwer» (rehecho el 15 de octubre de 2026, pedido de la
- * persona dueña): los VIDEOS primero, grandes, sobre fondo oscuro y
- * reproduciéndose solos como carrusel; los DISEÑOS en otra pestaña, en un
- * carrusel 3D que gira solo y se arrastra con mouse o dedo.
- *
- * ⚠️ Arrancan SIN sonido: los navegadores bloquean la reproducción automática
- * con sonido. El botón de bocina lo activa. Solo se descarga el video que se
- * ve (preload del actual); con movimiento reducido no arranca solo ni gira.
- * Las piezas extra del carrusel son las muestras sin marca de /estilos.
- */
+// Se muestra la carátula hasta que la persona inicia el video.
 export type ExampleVideo = { src: string; title: string; poster?: string; aspect?: '9:16' | '16:9' };
 
 // Los videos VERTICALES viven en el carrusel 3D (pedido de la persona dueña):
@@ -36,39 +26,33 @@ function Videos({ locale, videos }: { locale: Locale; videos: ExampleVideo[] }) 
   const t = (es: string, en: string) => (locale === 'es' ? es : en);
   const [activo, setActivo] = useState(0);
   const [sonido, setSonido] = useState(false);
-  const [pausado, setPausado] = useState(false);
+  const [pausado, setPausado] = useState(true);
   const [fallo, setFallo] = useState(false);
   const [vertical, setVertical] = useState(false);
   const ref = useRef<HTMLVideoElement>(null);
   const caja = useRef<HTMLDivElement>(null);
-  const visible = useRef(false);
-
-  // Solo reproduce mientras la sección está en pantalla.
   useEffect(() => {
     const el = caja.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => {
-      visible.current = e.isIntersecting;
-      const v = ref.current;
-      if (!v) return;
-      if (e.isIntersecting && !pausado && !quieto()) v.play().catch(() => setPausado(true));
-      else v.pause();
-    }, { threshold: 0.3 });
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) ref.current?.pause();
+    });
     io.observe(el);
     return () => io.disconnect();
-  }, [pausado]);
+  }, []);
 
-  // Al cambiar de video, arranca el nuevo si la sección se ve.
-  useEffect(() => {
-    const v = ref.current;
-    if (v && visible.current && !pausado && !quieto()) v.play().catch(() => setPausado(true));
-  }, [activo, pausado]);
-
-  const ir = (i: number) => { setFallo(false); setActivo((i + videos.length) % videos.length); };
+  const ir = (i: number) => {
+    setPausado(true);
+    setFallo(false);
+    setActivo((i + videos.length) % videos.length);
+  };
   const alternar = () => {
     const v = ref.current;
     if (!v) return;
-    if (v.paused) { v.play().catch(() => {}); setPausado(false); } else { v.pause(); setPausado(true); }
+    if (!v.paused) return v.pause();
+    if (!v.src || fallo) v.src = videos[activo].src;
+    setFallo(false);
+    v.play().catch(() => { if (ref.current === v) setPausado(true); });
   };
   const video = videos[activo];
   if (!video) return <p>{t('Pronto podrás ver aquí nuestros videos creados con Pawwer.', 'Our videos created with Pawwer will be available here soon.')}</p>;
@@ -79,20 +63,23 @@ function Videos({ locale, videos }: { locale: Locale; videos: ExampleVideo[] }) 
         ref={ref}
         key={video.src}
         className={estilos.video}
-        src={video.src}
-        poster={video.poster}
+        poster={video.poster ?? video.src.replace(/\.mp4$/, '.webp')}
+        onPlay={() => setPausado(false)}
+        onPause={() => setPausado(true)}
         muted={!sonido}
         playsInline
-        preload="auto"
+        preload="none"
         controlsList="nodownload noremoteplayback"
         disablePictureInPicture
         onContextMenu={e => e.preventDefault()}
         onLoadedMetadata={e => setVertical(e.currentTarget.videoHeight > e.currentTarget.videoWidth)}
         style={{ objectFit: vertical ? 'contain' : 'cover' }}
-        onEnded={() => ir(activo + 1)}
+        onEnded={() => setPausado(true)}
         onError={() => setFallo(true)}
         aria-label={video.title}
       />
+      {pausado && <button type="button" className={estilos.playCenter} onClick={alternar}
+        aria-label={t('Reproducir ejemplo', 'Play example')}><Play size={26} fill="currentColor" /></button>}
       <div className={estilos.controles}>
         <button type="button" onClick={alternar} aria-label={pausado ? t('Reproducir', 'Play') : t('Pausar', 'Pause')}>
           {pausado ? <Play size={18} /> : <Pause size={18} />}
@@ -172,14 +159,14 @@ function Carrusel3D({ locale }: { locale: Locale }) {
 function Formatos({ locale }: { locale: Locale }) {
   const formatos = locale === 'es'
     ? [
-        { title: 'Bienes raíces', detail: 'Recorridos y desarrollos', src: '/img/pawwer-generated-luna.png' },
+        { title: 'Bienes raíces', detail: 'Recorridos y desarrollos', src: '/img/pawwer-generated-luna.webp' },
         { title: 'Producto', detail: 'Anuncios para tu catálogo', src: '/estilos/food_promo.webp' },
         { title: 'Avatar IA', detail: 'Presentadores para tu marca', src: '/img/crm-pawwer-studio-es.webp' },
         { title: 'UGC', detail: 'Contenido cercano y natural', src: '/img/portrait-autos-cliente.png' },
         { title: 'Unboxing', detail: 'Presenta cada detalle', src: '/img/unboxing-demo.png' },
       ]
     : [
-        { title: 'Real estate', detail: 'Tours and developments', src: '/img/pawwer-generated-luna.png' },
+        { title: 'Real estate', detail: 'Tours and developments', src: '/img/pawwer-generated-luna.webp' },
         { title: 'Product', detail: 'Ads for your catalog', src: '/estilos/en/food_promo.webp' },
         { title: 'AI avatar', detail: 'On-brand presenters', src: '/img/crm-pawwer-studio-en.webp' },
         { title: 'UGC', detail: 'Natural, relatable content', src: '/img/portrait-autos-cliente.png' },

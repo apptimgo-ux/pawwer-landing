@@ -1,3 +1,4 @@
+import CostoCita from './costo-cita';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -48,18 +49,7 @@ export function Solution({ locale, slug }: { locale: Locale; slug: string }) {
           <a href={home+'#planes'}>{es ? 'Comparar planes' : 'Compare plans'} <ArrowUpRight aria-hidden size={20}/></a>
         </div>
         <figure>{item.es.slug === 'analisis-anuncios' ? (
-          <div className={css.compare}>
-            <strong>{es ? 'Costo por cita · Ejemplo' : 'Cost per booking · Example'}</strong>
-            <h2>{es ? 'Mismo gasto, distintas citas' : 'Equal spend, different results'}</h2>
-            <p>{es ? 'Inversión por anuncio' : 'Spend per ad'} · $2,000 MXN</p>
-            {[['A',40,4,500],['B',20,5,400]].map(([ad,leads,bookings,cost]) => (
-              <div key={ad}>
-                <span>{es ? 'Anuncio' : 'Ad'} {ad}</span><b>${cost} MXN</b>
-                <i aria-hidden="true" style={{width: (Number(cost)/5)+'%'}} />
-                <small>{leads} leads · {bookings} {es ? 'citas' : 'bookings'}</small>
-              </div>
-            ))}
-          </div>
+          <CostoCita es={es} />
         ) : <Image priority src={'/novedades/pawwer-2-0/'+item.image+'.jpg'} width={1196} height={item.image.endsWith('demo') ? 491 : 824} sizes="(max-width: 820px) 90vw, 600px" alt={es ? 'Vista de '+screen+' en PAWWER' : 'PAWWER '+t.label+' workspace in Spanish'} />}
         <figcaption><a href={es ? '/novedades/pawwer-2-0' : '/en/news/pawwer-2-0'}>{es ? 'Ver el recorrido de PAWWER 2.0' : 'Explore the PAWWER 2.0 walkthrough'} ↗</a></figcaption></figure>
       </div>
@@ -68,6 +58,19 @@ export function Solution({ locale, slug }: { locale: Locale; slug: string }) {
           <ol>{t.steps.map(step => <li key={step}>{step}</li>)}</ol></div>
         <aside><strong>{es ? 'Ejemplo ilustrativo' : 'Illustrative example'}</strong><p>{t.example}</p></aside>
       </div>
+      {item.es.slug === 'automatizacion-whatsapp' && (
+        <section className={'wrap '+css.faq}>
+          <h2>{es ? 'Así retoma el chat una persona' : 'How a teammate takes over'}</h2>
+          <p>{es ? 'Ejemplo ficticio. El cliente autoriza el seguimiento y pregunta por una renta.' : 'Illustrative example. A customer agrees to follow-up and asks about a rental.'}</p>
+          <ol className={css.chat}>
+            <li><strong>{es ? 'Cliente' : 'Customer'}</strong> {es ? 'Necesito una máquina para el viernes.' : 'I need a loader for Friday.'}</li>
+            <li><strong>Autopilot</strong> {es ? '¿En qué ciudad la necesitas?' : 'Which city do you need it in?'}</li>
+            <li><strong>{es ? 'Cliente' : 'Customer'}</strong> {es ? 'En Culiacán, por dos días.' : 'In Culiacán for two days.'}</li>
+            <li><strong>{es ? 'Asesor' : 'Sales rep'}</strong> {es ? 'Recibí tu solicitud. Voy a revisar disponibilidad y precio para esos dos días.' : 'Thanks. I’ll check availability and pricing for those two days.'}</li>
+          </ol>
+          <p>{es ? 'Cuando interviene el asesor, Autopilot se pausa. Para mensajes posteriores, verifica el consentimiento, la ventana de atención y los requisitos de plantilla de Meta.' : 'Autopilot pauses when the rep replies. Before following up, check consent, the service window and Meta’s template requirements.'}</p>
+        </section>
+      )}
       <section className={'wrap '+css.faq}><h2>{t.question}</h2><p>{t.answer}</p>
         <a href={planHref(locale, plan.slug)}>{es ? 'Ver qué incluye ' : 'Explore the features of '}{plan.name} ↗</a>
       </section>
