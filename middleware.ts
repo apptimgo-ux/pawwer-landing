@@ -1,22 +1,46 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { idiomaEntrada } from './app/idioma-entrada';
 
-const YEAR = 60 * 60 * 24 * 365;
+function esEnlaceInterno(req: NextRequest) {
+  const site = req.headers.get('sec-fetch-site');
+  if (site) return site === 'same-origin';
+  const ref = req.headers.get('referer');
+  if (!ref) return false;
+  try { return new URL(ref).origin === req.nextUrl.origin; }
+  catch { return false; }
+}
 
 export function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl;
-  const onEnglish = pathname === '/en' || pathname.startsWith('/en/');
-  const pathLocale = onEnglish ? 'en' : 'es';
-  const cookieLocale = req.cookies.get('locale')?.value;
+  // Solo documentos de portada. Los enlaces internos a /#planes conservan
+  // el idioma de la página de origen. El servidor nunca recibe el fragmento.
+  if (req.nextUrl.pathname !== '/' || !['GET', 'HEAD'].includes(req.method) ||
+      /prefetch/i.test(req.headers.get('sec-purpose') || req.headers.get('purpose') || '')) {
+    return NextResponse.next();
+  }
 
-  const withCookie = (res: NextResponse) => {
-    if (cookieLocale !== pathLocale) {
-      res.cookies.set('locale', pathLocale, { path: '/', maxAge: YEAR, sameSite: 'lax' });
-    }
-    return res;
-  };
+  const idioma = idiomaEntrada({
+    explicito: req.nextUrl.searchParams.get('lang'),
+    interno: esEnlaceInterno(req),
+    preferencia: req.cookies.get('locale')?.value,
+    pais: req.headers.get('x-vercel-ip-country'),
+    idiomas: req.headers.get('accept-language'),
+  });
 
-  return withCookie(NextResponse.next());
+  const url = req.nextUrl.clone();
+  url.pathname = '/en';
+  const res = idioma === 'en' ? NextResponse.redirect(url, 307) : NextResponse.next();
+  // Ni el navegador ni una caché compartida deben reutilizar la decisión.
+  res.headers.set('Cache-Control', 'private, no-store');
+  return res;
 }
+
+// Next filtra estas cabeceras antes de entregar la solicitud al middleware.
 export const config = {
-  matcher: ['/', '/en', '/en/:path*', '/planes/:path*'],
+  matcher: [{
+    source: '/',
+    missing: [
+      { type: 'header', key: 'next-router-prefetch' },
+      { type: 'header', key: 'rsc' },
+    ],
+  }],
 };

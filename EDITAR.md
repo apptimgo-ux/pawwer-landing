@@ -94,9 +94,10 @@ vista previa por una API ni se guarda en el almacenamiento del navegador.
 - **Tipografía** — `app/layout.tsx` → `Space_Grotesk`.
 - **Logo** — la huella es `PawPrint` de lucide en `app/site-ui.tsx`. Para un
   logo en imagen, cámbialo por `<img src="/img/logo.svg" alt="PAWWER" />`.
-- **Idioma automático** — `middleware.ts`: manda a `/en` a quien entra desde
-  un país que no es de habla hispana; el selector ES/EN se recuerda y manda
-  por encima. Lista de países en `SPANISH_COUNTRIES`.
+- **Idioma de entrada** — En la portada genérica, México recibe español y el resto de países inglés.
+  Si falta el país se usa el idioma del navegador. El selector guarda la elección durante un año.
+  Para compartir una portada en concreto usa `/?lang=es` o `/en`.
+  Consulta [reglas y pruebas](docs/IDIOMA.md).
 
 ---
 

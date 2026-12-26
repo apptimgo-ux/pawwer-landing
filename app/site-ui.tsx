@@ -8,6 +8,21 @@ import { REDES_SOCIALES } from './redes-sociales';
 export function Header({ locale, homeHref, altHref, draft, crmUrl = CRM_URL }: { locale: Locale; homeHref: string; altHref: string; draft?: Content; crmUrl?: string }) {
   const [open, setOpen] = useState(false);
   const t = (draft || content[locale]).nav;
+  const alternativo = locale === 'es' ? 'en' : 'es';
+
+  function cambiarIdioma(enlace: HTMLAnchorElement) {
+    // Conservar la campaña, el periodo y la sección al cambiar de idioma.
+    const destino = new URL(altHref, location.origin);
+    destino.search = location.search;
+    if (destino.searchParams.has('lang')) destino.searchParams.delete('lang');
+    destino.hash = location.hash;
+    enlace.href = destino.href;
+    try {
+      const seguro = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `locale=manual-${alternativo}; Path=/; Max-Age=31536000; SameSite=Lax${seguro}`;
+    } catch { /* El enlace sigue funcionando aunque las cookies estén bloqueadas. */ }
+  }
+
   return (
     <>
       <a className="skip" href="#contenido">{t.skip}</a>
@@ -27,7 +42,10 @@ export function Header({ locale, homeHref, altHref, draft, crmUrl = CRM_URL }: {
             {t.links.map(l => (
               <a key={l.hash} onClick={() => setOpen(false)} href={`${homeHref}${l.hash}`}>{l.label}</a>
             ))}
-            <a className="lang-switch" href={altHref} aria-label={t.langAria} hrefLang={locale === 'es' ? 'en' : 'es'}>{t.langLabel}</a>
+            <a className="lang-switch" href={altHref} aria-label={t.langAria} hrefLang={alternativo}
+              onClick={event => cambiarIdioma(event.currentTarget)}
+              onAuxClick={event => { if (event.button === 1) cambiarIdioma(event.currentTarget); }}
+            >{t.langLabel}</a>
             <a className="login" href={crmUrl}>{t.login}</a>
           </nav>
         </div>
