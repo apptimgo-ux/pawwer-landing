@@ -1,0 +1,34 @@
+.examples {width:min(92%,1410px);margin:clamp(58px,7vw,105px) auto 0;scroll-margin-top:118px}
+.examples h3 {font:730 clamp(30px,3.6vw,54px)/1.06 var(--display);margin:0;color:var(--paper);letter-spacing:-.045em}
+.examples .tabs {display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.examples .tabs button {background:#1d1d21;border-radius:99px;padding:12px 18px;font:640 15px/1.15 var(--display)}
+.examples .tabs button:hover {background:#343438}
+.examples .tabs button[aria-pressed=true] {background:var(--paper);color:#131316}
+.demo {background:#151518;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:clamp(26px,5vw,70px);padding:clamp(14px,1.6vw,24px);border-radius:26px}
+.frame {position:relative;aspect-ratio:848/480;overflow:hidden;border-radius:17px;background:#262628}
+.actions {display:flex;gap:7px;position:absolute;bottom:12px;right:12px}
+.examples .actions button {justify-content:center;align-items:center;border-radius:50%;width:44px;height:44px;background:#070709bd;color:white;backdrop-filter:blur(16px)}
+.examples .actions button:hover {background:#17171a}
+.copy {text-align:left;padding:22px 7% 22px 0}
+.copy small {font:700 12px/1.4 var(--display);letter-spacing:.1em;color:#ff896f}
+.copy h4 {margin:14px 0 12px;font:710 clamp(24px,2.45vw,40px)/1.08 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.copy p {margin:0 0 24px;color:#d5d5da;line-height:1.48;font-size:clamp(16px,1.24vw,20px);max-width:47ch}
+@media(max-width:950px){
+  .demo {grid-template-columns:1fr;gap:20px}
+  .copy {padding:5px 10px 16px}
+  .copy p {max-width:65ch}
+}
+@media(max-width:600px){
+  .examples .tabs {gap:6px;margin:16px 0}
+  .examples .tabs button {padding:11px 12px;font-size:14px;min-height:42px}
+  .examples h3 {font-size:32px}
+  .demo {padding:10px;border-radius:20px;gap:16px}
+  .frame {border-radius:13px}
+  .copy h4 {margin-top:10px}
+  .copy small {font-size:11px}
+  .actions {right:8px;bottom:8px}
+}
+.examples .copy h4 {color:var(--paper)}
+@media(max-width:760px){
+  body:has(:global(.cta-fija.visible)) .examples .copy a {display:none}
+}

@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import DirectorSamples from './director-samples';
+import MarketingHero from './marketing-hero';
 import { Header } from './site-ui';
 import { type Locale, CRM_URL } from './site-content';
 import { useStage } from './use-stage';
@@ -156,13 +158,11 @@ export default function Studio({locale, children}:{locale:Locale; children:React
             <button className="round large" aria-label={t('Abrir video','Open video')} onClick={()=>setMedia({src:cuts[cut][2]+'.mp4',title:cuts[cut][1]})}>{t('Ver video','Watch video')}</button>
             <div className="showText"><strong>{cuts[cut][1]}</strong><div id="cuts">{cuts.map(([tab],i)=><button key={tab} aria-pressed={cut===i} onClick={()=>setCut(i)}>{tab}</button>)}</div></div>
           </div>
+          <DirectorSamples es={es} still={still} viewing={!!media} preview={setMedia}/>
         </section>
         <div className="day" id="recorrido">
           <section id="producto" aria-labelledby="productTitle">
-            <div className="section-intro reveal" id="beneficios"><small>MARKETING {es?'Y':'&'} CRM</small>
-              <h2 id="productTitle">{t('Un solo lugar.','One place.')}<br/><em>{t('Del anuncio a la venta.','From ad to sale.')}</em></h2>
-              <p>{t('Recorre el trabajo de tu equipo con PAWWER 2.0.','Explore how your team works with PAWWER 2.0.')}</p>
-            </div>
+            <MarketingHero es={es} still={still} viewing={!!media} />
             <div className="tabdock"><div id="steps" aria-label={t('Recorrido del producto','Product tour')}>
               {steps.map(([id,tab],i)=><button key={id} aria-controls={'section-'+id} aria-pressed={i===0} onClick={()=>document.getElementById('section-'+id)?.scrollIntoView({behavior:still?'instant':'smooth',block:'start'})}>{tab}</button>)}
             </div></div>

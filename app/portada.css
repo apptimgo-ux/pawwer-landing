@@ -88,7 +88,8 @@ header.p2.pale .light{background:#111;color:#fff}
 .p2 .section-intro{text-align:center;width:92%;margin:0 auto 44px}
 .p2 .section-intro small,.p2 .katie small{font:750 13px var(--display);letter-spacing:.14em;color:#ff7a57;margin-bottom:17px}
 .p2 .section-intro p{max-width:565px;font-size:17px;margin:15px auto 0}
-.p2 .studioSection,.p2 #director,.p2 #producto,.p2 #ejemplos,.p2 #faq{padding-top:clamp(95px,10vw,185px)}
+.p2 .studioSection,.p2 #director,.p2 #ejemplos,.p2 #faq{padding-top:clamp(95px,10vw,185px)}
+.p2 #producto{padding-top:clamp(26px,4vw,64px)}
 .p2 .studioSection{overflow:hidden;background:radial-gradient(ellipse 50% 42% at center 61%,#902e1c63,transparent)}
 .p2 .carousel{position:relative;max-width:1900px;margin:auto}
 .p2 #rail{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;--unit:clamp(195px,19vw,350px);padding:18px calc((100% - var(--unit))/2) 10px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -284,7 +285,7 @@ html:has(.p2 dialog[open]){overflow:hidden}
 .p2 #cuts{gap:0;padding:3px}
 .p2 #director{padding-bottom:80px}
 .p2 .day{border-radius:24px}
-.p2 #producto{padding-top:80px}
+.p2 #producto{padding-top:20px;scroll-margin-top:44px}
 .p2 #steps,.p2 #sectors{gap:2px;padding:4px}
 .p2 #steps button,.p2 #sectors button{font-size:14px;padding:10px 14px}
 .p2 .tabdock{top:calc(var(--head) + 5px)}
