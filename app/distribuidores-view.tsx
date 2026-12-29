@@ -1,6 +1,6 @@
-import { Check, Plus, Link2, Wallet, LifeBuoy, ShieldCheck, Building2, Users } from 'lucide-react';
 import HeroMedia from './hero-media';
 import { LandingImageCarousel, LandingImageZoom } from './ImageExperience';
+import './planes-20.css';
 import { Header, Footer } from './site-ui';
 import { content } from './site-content';
 import estilos from './distribuidores.module.css';
@@ -53,7 +53,7 @@ const T = {
     pasosEtiqueta: 'Cómo funciona',
     pasosH2: 'Tres pasos, sin hablar con nadie.',
     pasos: [
-      ['Te das de alta', 'Creas tu cuenta, eliges tu membresía y pagas con tarjeta en la página segura de Dodo. Se abren tu panel de distribuidor y PAWWER para tu propio negocio.'],
+      ['Te das de alta', 'Creas tu cuenta, eliges tu membresía y confirmas el pago en el CRM. Se abren tu panel de distribuidor y PAWWER para tu propio negocio.'],
       ['Compartes tu liga', 'Cada negocio que se registra con tu liga, o escribe tu código al crear su cuenta, queda ligado a ti.'],
       [`Ganas el ${COMISION}% cada mes`, 'PAWWER le cobra al cliente su plan de siempre. Tú recibes tu comisión el último día de cada mes.'],
     ],
@@ -138,7 +138,7 @@ const T = {
     pasosEtiqueta: 'How it works',
     pasosH2: 'Three steps, no calls needed.',
     pasos: [
-      ['Sign up', "Create your account, choose your membership and pay by card on Dodo's secure page. Your distributor panel and PAWWER for your own business open."],
+      ['Sign up', "Create your account, choose your membership and confirm payment in the CRM. Your distributor panel and PAWWER for your own business open."],
       ['Share your link', 'Every business that signs up with your link, or types your code when creating its account, is linked to you.'],
       [`Earn ${COMISION}% every month`, 'PAWWER bills the client its regular plan. You get your commission on the last day of every month.'],
     ],
@@ -204,7 +204,6 @@ const T = {
   },
 } as const;
 
-const ICONOS = { building: Building2, link: Link2, wallet: Wallet, users: Users, support: LifeBuoy, shield: ShieldCheck };
 
 export default function DistribuidoresView({ locale }: { locale: Locale }) {
   const t = T[locale];
@@ -314,7 +313,7 @@ export default function DistribuidoresView({ locale }: { locale: Locale }) {
                     </div>
                   ))}
                 </div>
-                <div className="mock__ctx"><Link2 size={15} /> {t.panelMock.liga}</div>
+                <div className="mock__ctx"> {t.panelMock.liga}</div>
               </div>
               <p className="mock__cap">{t.panelMock.nota}</p>
             </div>
@@ -340,7 +339,7 @@ export default function DistribuidoresView({ locale }: { locale: Locale }) {
                     <a className="plan__price" href={alta(m.id)}>US${m.precio}<span>{t.alMes}</span></a>
                     <a className="btn btn--coral" href={alta(m.id)}>{t.elegir}</a>
                     <ul className="plan__list">
-                      {d.incluye.map(x => <li key={x}><Check size={15} />{x}</li>)}
+                      {d.incluye.map(x => <li key={x}>{x}</li>)}
                     </ul>
                   </article>
                 );
@@ -364,11 +363,9 @@ export default function DistribuidoresView({ locale }: { locale: Locale }) {
               <h2>{t.beneficiosH2}</h2>
             </div>
             <div className="benefits__grid">
-              {t.beneficios.map(([icono, titulo, texto]) => {
-                const Icono = ICONOS[icono as keyof typeof ICONOS];
+              {t.beneficios.map(([, titulo, texto]) => {
                 return (
                   <article className="benefit" key={titulo} data-reveal>
-                    <Icono />
                     <h3>{titulo}</h3>
                     <p>{texto}</p>
                   </article>
@@ -387,7 +384,7 @@ export default function DistribuidoresView({ locale }: { locale: Locale }) {
             <div className="faq__list" data-reveal>
               {t.faq.map(([q, a]) => (
                 <details key={q} className="faq__item" name="faq">
-                  <summary><span>{q}</span><Plus size={17} aria-hidden /></summary>
+                  <summary><span>{q}</span></summary>
                   <p>{a}</p>
                 </details>
               ))}

@@ -1,6 +1,6 @@
 import { SolutionLinks } from './solution-view';
-import { Check } from 'lucide-react';
 import PrecioDelPlan from './precio-del-plan';
+import './planes-20.css';
 import { Header, Footer } from './site-ui';
 import { content, mailFor, CHECKOUT_URLS, CRM_URL, type Locale } from './site-content';
 
@@ -55,17 +55,23 @@ export default function PlanDetail({ locale, slug }: { locale: Locale; slug: str
       <Header locale={locale} homeHref={homeHref} altHref={altHref} />
       <main id="contenido" className="plan-detail" lang={locale === 'en' ? 'en' : undefined}>
         <a className="back" href={`${homeHref}#planes`}>{c.back}</a>
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1>{plan.name}</h1>
-        <p className="plan-detail__summary">{plan.summary}</p>
-        <noscript><p>{plan.price} {c.priceUnit}</p></noscript>
-        {precioYCta}
+        <div className="plan-intro">
+          <div>
+            {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+            <h1>{plan.name}</h1>
+            <p className="plan-detail__summary">{plan.summary}</p>
+          </div>
+          <div className="plan-order">
+            <noscript><p>{plan.price} {c.priceUnit}</p></noscript>
+            {precioYCta}
+          </div>
+        </div>
 
         <section className="plan-detail__block">
           <h2>{c.includesTitle}</h2>
           <p className="plan-detail__inherits">{plan.inherits}</p>
           <ul className="plan-detail__list">
-            {plan.features.map(f => <li key={f.text}><Check size={16} />{f.text}</li>)}
+            {plan.features.map(f => <li key={f.text}>{f.text}</li>)}
           </ul>
           {plan.note && <p className="plan-detail__note"><b>{plan.slug === 'content_creator' ? (locale === 'es' ? 'Alcance' : 'Scope') : c.activationTitle}</b> {plan.note}</p>}
         </section>

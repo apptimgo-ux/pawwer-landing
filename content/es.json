@@ -290,7 +290,7 @@
     }
   ],
   "planDetail": {
-    "back": "← Volver a planes",
+    "back": "Volver a planes",
     "includesTitle": "Qué incluye",
     "inheritsLabel": "Incluye además todo lo del plan anterior.",
     "trialTitle": "Antes de confirmar",
@@ -542,10 +542,10 @@
       "type": "agency",
       "anchor": "",
       "eyebrow": "PAWWER Agencia",
-      "h2a": "El sistema y el equipo",
-      "h2b": "para hacerlo crecer.",
-      "body": "Todo Escala más estrategia, contenido, pauta, operación y acompañamiento del equipo PAWWER. Siempre con propuesta y contrato, sin cobro automático.",
-      "cta": "Solicitar propuesta"
+      "h2a": "¿Tienes una agencia",
+      "h2b": "y manejas varios clientes?",
+      "body": "Tú y tu community manager pueden gestionar las redes sociales, crear contenido y dar seguimiento a los clientes de cada marca desde un solo lugar.",
+      "cta": "Contáctanos"
     },
     {
       "type": "notes",

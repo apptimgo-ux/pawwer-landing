@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from 'lucide-react';
 
 export type LandingImage = { src: string; alt: string; label: string };
 
@@ -47,10 +46,10 @@ function ImageLightbox({ image, locale, onClose, onPrevious, onNext }: {
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => { if (event.target === dialog.current) onClose(); }}>
       {image && <div className="image-lightbox__panel">
-        <button ref={closeButton} type="button" className="image-lightbox__close" onClick={onClose} aria-label={locale === 'es' ? 'Cerrar imagen' : 'Close image'}><X /></button>
-        {onPrevious && <button type="button" className="image-lightbox__nav image-lightbox__nav--previous" onClick={onPrevious} aria-label={locale === 'es' ? 'Imagen anterior' : 'Previous image'}><ChevronLeft /></button>}
+        <button ref={closeButton} type="button" className="image-lightbox__close" onClick={onClose} aria-label={locale === 'es' ? 'Cerrar imagen' : 'Close image'}>{locale === 'es' ? 'Cerrar' : 'Close'}</button>
+        {onPrevious && <button type="button" className="image-lightbox__nav image-lightbox__nav--previous" onClick={onPrevious} aria-label={locale === 'es' ? 'Imagen anterior' : 'Previous image'}>{locale === 'es' ? 'Anterior' : 'Previous'}</button>}
         <img src={image.src} alt={image.alt} className="image-lightbox__image" />
-        {onNext && <button type="button" className="image-lightbox__nav image-lightbox__nav--next" onClick={onNext} aria-label={locale === 'es' ? 'Imagen siguiente' : 'Next image'}><ChevronRight /></button>}
+        {onNext && <button type="button" className="image-lightbox__nav image-lightbox__nav--next" onClick={onNext} aria-label={locale === 'es' ? 'Imagen siguiente' : 'Next image'}>{locale === 'es' ? 'Siguiente' : 'Next'}</button>}
         <p className="image-lightbox__caption">{image.label}</p>
       </div>}
     </dialog>
@@ -83,12 +82,12 @@ export function LandingImageCarousel({ images, locale, format = 'wide' }: {
       <div className="landing-carousel__stage" aria-live="polite">
         <button type="button" className="landing-carousel__open" onClick={() => setExpanded(true)} aria-label={`${locale === 'es' ? 'Ver en grande' : 'View larger'}: ${current.label}`}>
           <img key={current.src} src={current.src} alt={current.alt} className="landing-carousel__image" />
-          <span className="landing-carousel__zoom"><Maximize2 size={16} />{locale === 'es' ? 'Ver en grande' : 'View larger'}</span>
+          <span className="landing-carousel__zoom">{locale === 'es' ? 'Ver en grande' : 'View larger'}</span>
         </button>
         <div className="landing-carousel__caption"><span>{current.label}</span><span>{String(index + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}</span></div>
         {images.length > 1 && <>
-          <button type="button" className="landing-carousel__arrow landing-carousel__arrow--previous" onClick={() => step(-1)} aria-label={locale === 'es' ? 'Anterior' : 'Previous'}><ChevronLeft /></button>
-          <button type="button" className="landing-carousel__arrow landing-carousel__arrow--next" onClick={() => step(1)} aria-label={locale === 'es' ? 'Siguiente' : 'Next'}><ChevronRight /></button>
+          <button type="button" className="landing-carousel__arrow landing-carousel__arrow--previous" onClick={() => step(-1)} aria-label={locale === 'es' ? 'Anterior' : 'Previous'}>{locale === 'es' ? 'Anterior' : 'Previous'}</button>
+          <button type="button" className="landing-carousel__arrow landing-carousel__arrow--next" onClick={() => step(1)} aria-label={locale === 'es' ? 'Siguiente' : 'Next'}>{locale === 'es' ? 'Siguiente' : 'Next'}</button>
         </>}
       </div>
       <div className="landing-carousel__toolbar">
@@ -99,7 +98,7 @@ export function LandingImageCarousel({ images, locale, format = 'wide' }: {
           </button>)}
         </div>
         {images.length > 1 && <button type="button" className="landing-carousel__play" onClick={() => setPlaying(value => !value)} aria-label={playing ? (locale === 'es' ? 'Pausar carrusel' : 'Pause carousel') : (locale === 'es' ? 'Reanudar carrusel' : 'Resume carousel')}>
-          {playing ? <Pause size={16} /> : <Play size={16} />}
+          {playing ? (locale === 'es' ? 'Pausar' : 'Pause') : (locale === 'es' ? 'Reanudar' : 'Resume')}
         </button>}
       </div>
     </section>

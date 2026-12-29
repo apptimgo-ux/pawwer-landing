@@ -10,7 +10,7 @@ type Block = { h2: string; ps: ReactNode[] };
 function esContent() {
   const address = `${ADDRESS_LINES[0]} ${ADDRESS_LINES[1]}`;
   return {
-    back: '← Volver a PAWWER',
+    back: 'Volver a PAWWER',
     label: 'Privacidad',
     h1: 'Tu información merece claridad.',
     lead: `Política de privacidad de PAWWER. Vigente desde el ${PRIVACY_REVIEW.es}.`,
@@ -51,9 +51,9 @@ function esContent() {
         h2: 'CRM, pagos y servicios externos',
         ps: [
           <>El enlace Sign in / Login conduce a <a href={CRM_URL}>crm.pawwerapp.com</a>. Cómo tratamos por tu cuenta los datos de tus contactos dentro del CRM está en el <a href="/tratamiento-de-datos">contrato de encargo de tratamiento de datos</a>. Esta landing no accede a tus contactos ni a tus conversaciones del CRM.</>,
-          'La prueba de 7 días se inicia desde el CRM (crm.pawwerapp.com) y requiere registrar una tarjeta de crédito, que se cobra automáticamente al terminar la prueba salvo que canceles antes. Esa captura de tarjeta y ese cobro ocurren en el checkout de Dodo Payments, que actúa como revendedor autorizado de PAWWER (merchant of record), no en esta landing, que no procesa pagos ni almacena tarjetas. Dodo trata los datos de pago conforme a su propio aviso de privacidad; PAWWER recibe el estado de la suscripción, no los datos de la tarjeta.',
+          'La prueba de 7 días se inicia desde el CRM (crm.pawwerapp.com) y requiere registrar una tarjeta de crédito, que se cobra automáticamente al terminar la prueba salvo que canceles antes. El proveedor de pago se encarga del registro de la tarjeta y del cobro. Esta página no procesa pagos ni almacena tarjetas. El proveedor trata los datos de pago conforme a su propio aviso de privacidad; PAWWER recibe el estado de la suscripción, no los datos de la tarjeta.',
           <>Los negocios invitados a la beta entran con un código y sin registrar tarjeta; si al terminar eligen un plan, lo pagan en ese mismo checkout. Las reglas están en los <a href="/programa-beta">términos del programa beta</a>.</>,
-          'Los proveedores que hacen funcionar el servicio, cada uno con su propio contrato y aviso: Vercel (alojamiento, Estados Unidos), Supabase (base de datos y autenticación, Estados Unidos), Dodo Payments (cobro, India), Anthropic (el modelo de inteligencia artificial que redacta las respuestas y lee las imágenes de inspiración que subes, Estados Unidos), Zernio (puente con WhatsApp, Instagram y Messenger), Kie.ai (generación de imágenes con la instrucción y las fotos que tú eliges, solo si usas esa función), Resend (los correos del sistema, como autorizar un equipo nuevo, Estados Unidos) y OpenFreeMap (mosaicos del mapa, sin datos de tus leads).',
+          'Los proveedores que hacen funcionar el servicio, cada uno con su propio contrato y aviso: Vercel (alojamiento, Estados Unidos), Supabase (base de datos y autenticación, Estados Unidos), PayPal y Mercado Pago (procesamiento de pagos), Anthropic (el modelo de inteligencia artificial que redacta las respuestas y lee las imágenes de inspiración que subes, Estados Unidos), Zernio (puente con WhatsApp, Instagram y Messenger), Kie.ai (generación de imágenes con la instrucción y las fotos que tú eliges, solo si usas esa función), Resend (los correos del sistema, como autorizar un equipo nuevo, Estados Unidos) y OpenFreeMap (mosaicos del mapa, sin datos de tus leads).',
           'Al asistente de inteligencia artificial se le mandan los mensajes de la conversación que va a contestar; al asistente de estrategia, solo números agregados —cuántos leads y de qué canal—, nunca nombres ni teléfonos de tus prospectos. Ningún proveedor usa tus datos para entrenar modelos por cuenta de PAWWER.',
           'Estas transferencias son internacionales y necesarias para prestarte el servicio que contratas.',
         ],
@@ -68,7 +68,7 @@ function esContent() {
       {
         h2: 'Conservación y protección',
         ps: [
-          'Los datos de tu cuenta y de tus contactos se conservan mientras la cuenta esté activa. Al cerrarla se eliminan dentro de los 90 días siguientes, salvo lo que la ley obligue a conservar —los comprobantes de pago, que además emite Dodo Payments— y salvo que nos pidas borrarlos antes.',
+          'Los datos de tu cuenta y de tus contactos se conservan mientras la cuenta esté activa. Al cerrarla se eliminan dentro de los 90 días siguientes, salvo lo que la ley obligue a conservar —como los comprobantes de pago— y salvo que nos pidas borrarlos antes.',
           'El CRM exige verificación en dos pasos, cada equipo se aprueba antes de poder leer datos y la base separa la información de cada negocio con reglas a nivel de renglón. Quién abrió una ficha, exportó la lista o entró a tu panel queda registrado, y lo consultas en «Quién ha visto tus datos» dentro de tu cuenta.',
         ],
       },
@@ -83,7 +83,7 @@ function esContent() {
 function enContent() {
   const address = `${ADDRESS_LINES[0]} ${ADDRESS_LINES[1]}`;
   return {
-    back: '← Back to PAWWER',
+    back: 'Back to PAWWER',
     label: 'Privacy',
     h1: 'Your information deserves clarity.',
     lead: `PAWWER privacy policy. In force since ${PRIVACY_REVIEW.en}.`,
@@ -124,9 +124,9 @@ function enContent() {
         h2: 'CRM, payments and external services',
         ps: [
           <>The Sign in / Login link leads to <a href={CRM_URL}>crm.pawwerapp.com</a>. How we process your contacts’ data inside the CRM on your behalf is in the <a href="/en/data-processing">data processing agreement</a>. This landing page does not access your contacts or your CRM conversations.</>,
-          'The 7-day trial is started from the CRM (crm.pawwerapp.com) and requires registering a credit card, which is charged automatically when the trial ends unless you cancel first. That card capture and charge happen in Dodo Payments’ checkout, which acts as PAWWER’s authorized reseller and merchant of record, not on this landing page, which does not process payments or store cards. Dodo handles payment data under its own privacy notice; PAWWER receives the subscription status, not the card details.',
+          'The 7-day trial is started from the CRM (crm.pawwerapp.com) and requires registering a credit card, which is charged automatically when the trial ends unless you cancel first. The payment provider handles card registration and billing. This landing page does not process payments or store cards. The provider handles payment data under its own privacy notice; PAWWER receives the subscription status, not the card details.',
           <>Businesses invited to the beta get in with a code and without registering a card; if they choose a plan when it ends, they pay for it in that same checkout. The rules are in the <a href="/en/beta-program">beta program terms</a>.</>,
-          'The providers that make the service work, each under its own contract and notice: Vercel (hosting, United States), Supabase (database and authentication, United States), Dodo Payments (billing, India), Anthropic (the AI model that drafts replies and reads the inspiration images you upload, United States), Zernio (bridge with WhatsApp, Instagram and Messenger), Kie.ai (image generation from the instruction and the photos you choose, only if you use that feature), Resend (system emails, such as authorizing a new device, United States) and OpenFreeMap (map tiles, with no lead data).',
+          'The providers that make the service work, each under its own contract and notice: Vercel (hosting, United States), Supabase (database and authentication, United States), PayPal and Mercado Pago (payment processing), Anthropic (the AI model that drafts replies and reads the inspiration images you upload, United States), Zernio (bridge with WhatsApp, Instagram and Messenger), Kie.ai (image generation from the instruction and the photos you choose, only if you use that feature), Resend (system emails, such as authorizing a new device, United States) and OpenFreeMap (map tiles, with no lead data).',
           'The AI assistant receives the messages of the conversation it is about to answer; the strategy assistant only gets aggregated numbers —how many leads and from which channel—, never your prospects\u2019 names or phone numbers. No provider uses your data to train models on PAWWER\u2019s behalf.',
           'These transfers are international and necessary to provide the service you purchase.',
         ],
@@ -141,7 +141,7 @@ function enContent() {
       {
         h2: 'Retention and protection',
         ps: [
-          'Your account and contact data is kept while the account is active. When you close it, the data is deleted within the following 90 days, except for what the law requires us to keep —payment records, which Dodo Payments also issues— and unless you ask us to delete it sooner.',
+          'Your account and contact data is kept while the account is active. When you close it, the data is deleted within the following 90 days, except for what the law requires us to keep —such as payment records— and unless you ask us to delete it sooner.',
           'The CRM requires two-step verification, every device is approved before it can read data, and the database separates each business information with row-level rules. Who opened a contact, exported the list or entered your panel is recorded, and you can review it under \u201cWho has seen your data\u201d inside your account.',
         ],
       },

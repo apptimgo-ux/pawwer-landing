@@ -84,7 +84,7 @@ export default function NovedadPawwer({ locale }: { locale: Locale }) {
             <p className={style.kicker}>{t.etiqueta}</p>
             <h1>{t.titulo}</h1>
             <p className={style.lead}>{t.entrada}</p>
-            <a className={style.cta} href={CRM_URL}>{t.cta} <span aria-hidden>↗</span></a>
+            <a className={style.cta} href={CRM_URL}>{t.cta}</a>
             <Image className={style.katie} src={assets + '/katie-y-sus-bots-lanzamiento.jpg'} width={1280} height={720} sizes="(max-width: 800px) 92vw, 1020px" alt={t.katie} priority />
           </div>
         </header>
@@ -113,7 +113,7 @@ export default function NovedadPawwer({ locale }: { locale: Locale }) {
           <section className={style.cierre}>
             <h2>{t.gracias}</h2>
             <p>{t.ayuda} <a href="mailto:info@pawwerapp.com">info@pawwerapp.com</a>.</p>
-            <a className={style.cta} href={CRM_URL}>{t.cta} <span aria-hidden>↗</span></a>
+            <a className={style.cta} href={CRM_URL}>{t.cta}</a>
             <p>{t.equipo}</p>
           </section>
         </div>

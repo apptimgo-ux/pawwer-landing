@@ -1,12 +1,29 @@
 'use client';
 import { AI_DISCLAIMER } from './aiDisclaimer';
-import { useState } from 'react';
-import { Menu, X, ArrowUpRight, PawPrint } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 import { content, type Content, type Locale, CRM_URL, EMAIL, PHONE_HREF, PHONE_LABEL, ADDRESS_LINES, planHref } from './site-content';
 import { REDES_SOCIALES } from './redes-sociales';
 
-export function Header({ locale, homeHref, altHref, draft, crmUrl = CRM_URL }: { locale: Locale; homeHref: string; altHref: string; draft?: Content; crmUrl?: string }) {
+export function Header({ motion, toggleMotion, locale, homeHref, altHref, draft, crmUrl = CRM_URL }: { motion?: boolean; toggleMotion?: () => void; locale: Locale; homeHref: string; altHref: string; draft?: Content; crmUrl?: string }) {
   const [open, setOpen] = useState(false);
+  const [tools, setTools] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const es = locale === 'es';
+  const close = () => {setOpen(false);setTools(false)};
+  const link = (id: string) => (toggleMotion ? '' : homeHref) + '#' + id;
+  useEffect(() => {
+    if (!open && !tools) return;
+    function outside(e: MouseEvent) { if (!ref.current?.contains(e.target as Node)) close(); }
+    function key(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        ref.current?.querySelector<HTMLButtonElement>(open ? '#hamb' : '.sub > button')?.focus();
+        close();
+      }
+    }
+    document.addEventListener('click', outside);
+    document.addEventListener('keydown', key);
+    return () => {document.removeEventListener('click',outside);document.removeEventListener('keydown',key)};
+  }, [tools, open]);
   const t = (draft || content[locale]).nav;
   const alternativo = locale === 'es' ? 'en' : 'es';
 
@@ -26,29 +43,40 @@ export function Header({ locale, homeHref, altHref, draft, crmUrl = CRM_URL }: {
   return (
     <>
       <a className="skip" href="#contenido">{t.skip}</a>
-      <header className="site-header">
-        <div className="wrap site-header__inner">
-          <a className="brand" href={homeHref} aria-label="PAWWER">pawwer<PawPrint aria-hidden strokeWidth={2.25} /></a>
-          <button
-            className="menu-btn"
-            aria-expanded={open}
-            aria-controls="navigation"
-            aria-label={open ? t.menuClose : t.menuOpen}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
-          <nav id="navigation" className={open ? 'site-nav open' : 'site-nav'} aria-label={t.links.map(l => l.label).join(', ')}>
-            {t.links.map(l => (
-              <a key={l.hash} onClick={() => setOpen(false)} href={`${homeHref}${l.hash}`}>{l.label}</a>
-            ))}
+      <header className="p2" ref={ref}>
+        <div className="navwrap">
+          <a className="logo" href={homeHref} aria-label="PAWWER">
+            <img src="/portada/pawwer-marca-blanca.png" alt="PAWWER" width={150} height={32} />
+            <img className="daymark" src="/portada/pawwer-marca.png" alt="" width={150} height={32} />
+          </a>
+          <nav id="links" className={open ? 'open' : ''} aria-label={es ? 'Principal' : 'Main'}>
+            {draft ? t.links.map(l => <a key={l.hash} onClick={close} href={homeHref+l.hash}>{l.label}</a>) : <>
+            <div className="sub">
+              <button aria-expanded={tools} aria-controls="tools" onClick={() => setTools(!tools)}>{es ? 'Herramientas IA' : 'AI tools'}</button>
+              <div className="dropdown" id="tools" onClick={close}>
+                <a href={link('estudio')}><span>{es?'Estudio creativo':'Creative studio'}<small>{es?'UGC, comerciales y más':'UGC, commercials and more'}</small></span></a>
+                <a href={link('director')}><span>Director<small>{es?'Videos con IA':'AI videos'}</small></span></a>
+                <a href={link('asistentes')}><span>{es?'Asistentes y MCP':'Assistants and MCP'}<small>{es?'Consulta tu CRM':'Ask your CRM'}</small></span></a>
+                <a href={link('katie')}><span>Katie + Autopilot<small>{es?'Del mensaje a la cita':'From chat to booking'}</small></span></a>
+              </div>
+            </div>
+            <a href={link('producto')} onClick={close}>Marketing {es?'y':'&'} CRM</a>
+            <a href={link('ejemplos')} onClick={close}>{es?'Por industria':'Industries'}</a>
+            <a href={link('planes')} onClick={close}>{es?'Planes':'Plans'}</a>
+            <a href={link('faq')} onClick={close}>{es?'Preguntas':'FAQ'}</a>
+            </>}
             <a className="lang-switch" href={altHref} aria-label={t.langAria} hrefLang={alternativo}
               onClick={event => cambiarIdioma(event.currentTarget)}
               onAuxClick={event => { if (event.button === 1) cambiarIdioma(event.currentTarget); }}
             >{t.langLabel}</a>
-            <a className="login" href={crmUrl}>{t.login}</a>
-          </nav>
+            </nav>
+          <div className="actions">
+            {toggleMotion && <button className="icon" id="motion" aria-label={motion ? (es?'Pausar movimiento':'Pause motion') : (es?'Reproducir animaciones':'Play animations')} onClick={toggleMotion}>{motion ? (es?'Pausar':'Pause') : (es?'Reanudar':'Resume')}</button>}
+            <a className="btn light login" href={crmUrl}>{es?'Iniciar sesión':'Sign in'}</a>
+            <button className="menu-btn" id="hamb" aria-expanded={open} aria-controls="links" aria-label={open?t.menuClose:t.menuOpen} onClick={()=>open ? close() : setOpen(true)}>{open ? (es?'Cerrar':'Close') : (es?'Menú':'Menu')}</button>
+          </div>
         </div>
+        {toggleMotion && <div className="progress" />}
       </header>
     </>
   );
@@ -82,17 +110,17 @@ export function Footer({ locale, homeHref, draft, crmUrl = CRM_URL }: { locale: 
         </a>
       </div>
       <div className="wrap site-footer__inner">
-        <a href={homeHref} className="brand" aria-label="PAWWER">pawwer<PawPrint aria-hidden strokeWidth={2.25} /></a>
+        <a href={homeHref} className="brand" aria-label="PAWWER"><img width={130} src="/portada/pawwer-marca-blanca.png" alt="PAWWER" /></a>
         <a href={locale === 'es' ? '/distribuidores' : '/en/distributors'}>{locale === 'es' ? 'Distribuidores' : 'Distributors'}</a>
         <a href={t.privacyHref}>{t.privacy}</a>
         {t.terms && t.termsHref && <a href={t.termsHref}>{t.terms}</a>}
         {t.refunds && t.refundsHref && <a href={t.refundsHref}>{t.refunds}</a>}
         {t.dataProcessing && t.dataProcessingHref && <a href={t.dataProcessingHref}>{t.dataProcessing}</a>}
-        <a href={crmUrl}>{(draft || content[locale]).nav.login}</a>
+        <a href={crmUrl}>{locale==='es'?'Iniciar sesión':'Sign in'}</a>
         <div className="site-footer__redes" aria-label={locale === 'es' ? 'PAWWER en redes sociales' : 'PAWWER on social media'}>
           {REDES_SOCIALES.map(red => (
             <a key={red.id} href={red.url} target="_blank" rel="noopener noreferrer" aria-label={`PAWWER ${locale === 'es' ? 'en' : 'on'} ${red.nombre}`} title={red.nombre}>
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d={red.path} /></svg>
+              {red.nombre}
             </a>
           ))}
         </div>

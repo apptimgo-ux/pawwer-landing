@@ -18,16 +18,9 @@ import estilos from './estudio-creativo.module.css';
 type Locale = 'es' | 'en';
 
 const MUESTRAS = [
-  ['brandforge-aurora', 'Aurora'],
-  ['brandforge-cyberpunk', 'Cyberpunk'],
   ['brandforge-pop-art', 'Pop art'],
-  ['food_promo', 'Promo'],
   ['brandforge-y2k', 'Y2K'],
-  ['brandforge-graffiti', 'Graffiti'],
-  ['brandforge-maximalism', 'Maximalism'],
-  ['brandforge-retro', 'Retro'],
   ['brandforge-victorian-style', 'Victorian'],
-  ['brandforge-surreal-design', 'Surreal'],
 ] as const;
 
 const T = {
@@ -92,7 +85,7 @@ export default function EstudioCreativo({ locale, href = '#planes' }: { locale: 
       </div>
 
       <div className={estilos.riel} aria-label={t.ceja}>
-        {MUESTRAS.map(([id, nombre]) => <Muestra key={id} id={id} nombre={nombre} locale={locale} />)}
+        {MUESTRAS.map(([id, nombre]) => <Muestra key={id} id={id} nombre={locale === 'es' && nombre === 'Victorian' ? 'Victoriano' : nombre} locale={locale} />)}
       </div>
 
       <div className={`wrap ${estilos.pantalla}`} data-reveal>

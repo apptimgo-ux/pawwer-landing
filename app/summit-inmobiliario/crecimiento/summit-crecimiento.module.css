@@ -54,3 +54,13 @@
   .secondary { padding: 8px; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .primary { transition: none; } }
+.page { --summit-ink: #fafafa; background:#0a0a0b; color:#d2d2d7; box-shadow:0 0 0 100vmax #0a0a0b; clip-path:inset(0 -100vmax) }
+.copy h1, .planCard h2 { font-weight:800 }
+.page .back, .copy .intro, .copy .price, .price small, .copy .note, .copy .contact, .page .planCard p, .page .planCard li, .page .steps p {color:#d2d2d7}
+.page .contact a, .page .steps h3, .page .finalCta h2 { color:#fff }
+.page .primary { background:linear-gradient(112deg,#ff754e,#ff5738);color:#100907 }
+.page .eyebrow,.page .planLabel,.page .offer div span { color:#ff9b80 }
+.page .planCard, .page .steps article { background:#171719; border-color:#ffffff26 }
+.page .offer { background:linear-gradient(145deg,#542719,#1d1919 80%); border-color:#fa6644 }
+.page .details {border-color:#ffffff22}
+.page a:focus-visible {outline-color:coral}

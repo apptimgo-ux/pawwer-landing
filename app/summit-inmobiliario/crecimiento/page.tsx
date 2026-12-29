@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { Header, Footer } from '../../site-ui';
 import { CHECKOUT_URLS, summitGrowthPlan as plan, EMAIL, PHONE_HREF, PHONE_LABEL } from '../../site-content';
 import SummitCrecimientoCta from './summit-crecimiento-cta';
@@ -27,7 +26,7 @@ export default function SummitCrecimiento() {
     <>
       <Header locale="es" homeHref="/" altHref="/en" />
       <main id="contenido" className={styles.page}>
-        <a className={styles.back} href="/summit-inmobiliario"><ArrowLeft size={16} /> Volver a la página del Summit</a>
+        <a className={styles.back} href="/summit-inmobiliario"> Volver a la página del Summit</a>
         <section className={styles.hero} aria-labelledby="summit-plan-title">
           <div className={styles.copy}>
             <p className={styles.eyebrow}>Beneficio para asistentes · Summit Inmobiliario AISIN Sinaloa 2026</p>
@@ -42,17 +41,17 @@ export default function SummitCrecimiento() {
               <small>Equivale a US${equivalenteMensual} al mes · precio anual regular {plan.priceAnual} USD</small>
             </div>
             <div className={styles.actions}>
-              <SummitCrecimientoCta href={checkout.toString()} contenido="cta_principal">Conocer y elegir Crecimiento <ArrowRight size={18} /></SummitCrecimientoCta>
+              <SummitCrecimientoCta href={checkout.toString()} contenido="cta_principal">Conocer y elegir Crecimiento</SummitCrecimientoCta>
               <a className={styles.secondary} href="#incluye">Ver qué incluye</a>
             </div>
-            <p className={styles.note}>El descuento se valida en el checkout seguro de Dodo. Aplica al plan Crecimiento anual y al primer pago anual.</p>
+            <p className={styles.note}>El descuento se valida antes de pagar en el CRM y aplica al primer pago anual de Crecimiento.</p>
             <p className={styles.contact}>¿Tienes preguntas? <a href={PHONE_HREF}>{PHONE_LABEL}</a><span aria-hidden="true"> · </span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
           </div>
           <aside className={styles.planCard} aria-label="Resumen del plan Crecimiento">
             <span className={styles.planLabel}>PAWWER · PLAN CRECIMIENTO</span>
             <h2>Marketing y seguimiento para un equipo inmobiliario en movimiento.</h2>
             <p>{plan.summary}</p>
-            <ul>{plan.features.map((feature) => <li key={feature.text}><Check size={17} />{feature.text}</li>)}</ul>
+            <ul>{plan.features.map((feature) => <li key={feature.text}>{feature.text}</li>)}</ul>
           </aside>
         </section>
 
@@ -66,7 +65,7 @@ export default function SummitCrecimiento() {
           </div>
           <div className={styles.finalCta}>
             <div><strong>¿Listo para revisar el plan?</strong><span>Primero verás la información y después continuarás al alta en PAWWER.</span></div>
-            <SummitCrecimientoCta href={checkout.toString()} contenido="cta_final">Continuar con Crecimiento <ArrowRight size={18} /></SummitCrecimientoCta>
+            <SummitCrecimientoCta href={checkout.toString()} contenido="cta_final">Continuar con Crecimiento</SummitCrecimientoCta>
           </div>
         </section>
       </main>

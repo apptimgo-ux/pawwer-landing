@@ -27,9 +27,9 @@ const DEFAULT_ANCHOR: Record<string, string> = {
 };
 const anchorOf = (b: Block) => b.anchor || DEFAULT_ANCHOR[b.type] || undefined;
 
-function Cell({ value }: { value: string }) {
-  if (value === '✓') return <Check size={17} className="yes" aria-label="Sí" />;
-  if (value === '—') return <span className="no" aria-label="No">—</span>;
+function Cell({ value, locale }: { value: string; locale: Locale }) {
+  if (value === '✓') return <span className="yes">{locale === 'es' ? 'Sí' : 'Yes'}</span>;
+  if (value === '—') return <span className="no">No</span>;
   return <>{value}</>;
 }
 
@@ -266,7 +266,7 @@ function BlockView({ block, locale, t, settings }: { block: Block; locale: Local
                         <tr key={row.label}>
                           <th scope="row">{row.label}</th>
                           {t.plans.map(p => row[p.slug as keyof typeof row] || '—').map((v, i) => (
-                            <td key={i}><Cell value={v} /></td>
+                            <td key={i}><Cell locale={locale} value={v} /></td>
                           ))}
                         </tr>
                       ))}
@@ -280,7 +280,7 @@ function BlockView({ block, locale, t, settings }: { block: Block; locale: Local
                       <div className="compare-mobile__rows">
                         {t.comparison.map(row => {
                           const value = row[plan.slug as keyof typeof row] || '—';
-                          return <div className="compare-mobile__row" key={row.label}><span>{row.label}</span><b><Cell value={value} /></b></div>;
+                          return <div className="compare-mobile__row" key={row.label}><span>{row.label}</span><b><Cell locale={locale} value={value} /></b></div>;
                         })}
                       </div>
                     </details>

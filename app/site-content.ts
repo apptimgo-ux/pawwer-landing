@@ -34,7 +34,7 @@ export type Plan = {
   /** El del año pagado por adelantado —12 meses menos 15%— y lo que se
    *  ahorra. Los mismos números que `planes.config.js` del CRM: si se
    *  separan, la landing promete un precio y el checkout cobra otro, y
-   *  el CRM ni siquiera abre el pago (compara contra Dodo al centavo). */
+   *  el CRM ni siquiera abre el pago. */
   priceAnual: string;
   ahorroAnual: string;
   summary: string;

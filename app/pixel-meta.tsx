@@ -10,7 +10,7 @@ import { usePathname } from 'next/navigation';
  * el aviso de cookies; si después lo quita, `fbq('consent', 'revoke')`.
  * Manda `PageView` en cada página y `Lead` al dar clic hacia la app (el
  * paso antes de crear la cuenta). `StartTrial` y `Purchase` NO salen de
- * aquí: los manda el CRM por Conversions API cuando Dodo los confirma, así
+ * aquí: los manda el CRM por Conversions API cuando se confirma el pago, así
  * que no hay nada que duplicar.
  *
  * El `_fbp` que crea el pixel lo pasa `pasar-utms.tsx` al CRM, para que el

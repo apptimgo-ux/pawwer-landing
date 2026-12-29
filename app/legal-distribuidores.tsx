@@ -24,7 +24,7 @@ const Correo = ({ asunto }: { asunto: string }) => <a href={`mailto:${EMAIL}?sub
 
 export const terminosDistribuidores: Record<'es' | 'en', Documento> = {
   es: {
-    back: '← Volver a PAWWER',
+    back: 'Volver a PAWWER',
     label: 'Términos para distribuidores',
     h1: 'Las reglas del programa de distribuidores.',
     lead: `Términos del programa de distribuidores de PAWWER, que opera ${EMPRESA}. Vigentes desde el ${REVISION_DISTRIBUIDORES.es}.`,
@@ -39,7 +39,7 @@ export const terminosDistribuidores: Record<'es' | 'en', Documento> = {
       {
         h2: 'Tu membresía',
         ps: [
-          <>Para participar pagas una membresía mensual: <strong>Distribuidor, US$97</strong> al mes, o <strong>Distribuidor Pro, US$297</strong> al mes, más los impuestos que apliquen. No tiene días de prueba. La cobra Dodo Payments, que procesa el pago y emite tu comprobante.</>,
+          <>Para participar pagas una membresía mensual: <strong>Distribuidor, US$97</strong> al mes, o <strong>Distribuidor Pro, US$297</strong> al mes, más los impuestos que apliquen. No tiene días de prueba.</>,
           'Mientras tu membresía esté vigente, tu propio negocio tiene PAWWER sin costo adicional: el plan Esencial con Distribuidor, o el plan Pro con Distribuidor Pro, con los límites de ese plan.',
           <><strong>No hay reembolsos.</strong> Cancelas cuando quieras desde tu panel; la membresía sigue hasta que termina el mes ya pagado y no se vuelve a cobrar. Al terminar, tu negocio deja de tener el plan incluido: tus datos se conservan y puedes seguir con un plan normal de PAWWER. Lo que la ley obligue a devolver no se quita con esta regla.</>,
           'Puedes cambiar de membresía desde tu panel; el plan incluido de tu negocio cambia con ella.',
@@ -103,7 +103,7 @@ export const terminosDistribuidores: Record<'es' | 'en', Documento> = {
     ],
   },
   en: {
-    back: '← Back to PAWWER',
+    back: 'Back to PAWWER',
     label: 'Distributor terms',
     h1: 'The rules of the distributor program.',
     lead: `Terms of the PAWWER distributor program, operated by ${EMPRESA}. In force since ${REVISION_DISTRIBUIDORES.en}.`,
@@ -118,7 +118,7 @@ export const terminosDistribuidores: Record<'es' | 'en', Documento> = {
       {
         h2: 'Your membership',
         ps: [
-          <>To take part you pay a monthly membership: <strong>Distributor, US$97</strong> per month, or <strong>Distributor Pro, US$297</strong> per month, plus applicable taxes. There are no trial days. It is charged by Dodo Payments, which processes the payment and issues your receipt.</>,
+          <>To take part you pay a monthly membership: <strong>Distributor, US$97</strong> per month, or <strong>Distributor Pro, US$297</strong> per month, plus applicable taxes. There are no trial days.</>,
           'While your membership is active, your own business gets PAWWER at no extra cost: the Essential plan with Distributor, or the Pro plan with Distributor Pro, with that plan’s limits.',
           <><strong>There are no refunds.</strong> You cancel whenever you want from your panel; the membership runs until the end of the month already paid and is not charged again. When it ends, your business no longer has the included plan: your data is kept and you can continue on a regular PAWWER plan. Anything the law requires to be refunded is not removed by this rule.</>,
           'You can switch memberships from your panel; your business’s included plan changes with it.',

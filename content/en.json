@@ -290,7 +290,7 @@
     }
   ],
   "planDetail": {
-    "back": "← Back to plans",
+    "back": "Back to plans",
     "includesTitle": "What's included",
     "inheritsLabel": "Also includes everything in the previous plan.",
     "trialTitle": "Before you confirm",
@@ -541,11 +541,11 @@
     {
       "type": "agency",
       "anchor": "",
-      "eyebrow": "PAWWER Agencia",
-      "h2a": "The system and the team",
-      "h2b": "to make it grow.",
-      "body": "Everything in Scale plus strategy, content, paid media, operations and support from the PAWWER team. Always by proposal and contract, never auto-charged.",
-      "cta": "Request a proposal"
+      "eyebrow": "PAWWER Agency",
+      "h2a": "Does your agency",
+      "h2b": "manage multiple clients?",
+      "body": "You and your community manager can manage social media, create content and follow up with customers for each brand in one place.",
+      "cta": "Contact us"
     },
     {
       "type": "notes",

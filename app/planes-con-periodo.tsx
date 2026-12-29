@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Check } from 'lucide-react';
 import { planHref, type Locale, type Plan } from './site-content';
+import './planes-20.css';
 
 import { promocionVigente } from './promociones-anuales';
 
@@ -77,18 +77,21 @@ export default function PlanesConPeriodo({
               {featured && <span className="plan__banner">{mostPopular}</span>}
               <h4>{plan.name}</h4>
               <p className="plan__summary">{plan.summary}</p>
-              <a className="plan__price" href={href}>{precio}<span>{unidad}</span></a>
-              {/* Lo que se ahorra, en dinero. El porcentaje se compara;
-                  los pesos se entienden. */}
-              {anual && plan.ahorroAnual && (
-                <p className="plan__ahorro">{ahorroTexto.replace('{0}', plan.ahorroAnual)}</p>
-              )}
-              <a className={'btn btn--coral'} href={href}>{es ? 'Ver plan' : 'View plan'} {plan.name}</a>
-              <p className="plan__inherits">{plan.inherits}</p>
-              <ul className="plan__list">
-                {plan.features.map(f => <li key={f.text}><Check size={15} />{f.text}</li>)}
-              </ul>
-              {plan.note && <p className="plan__note"><b>{plan.slug === 'content_creator' ? (locale === 'es' ? 'Ten en cuenta: ' : 'Please note: ') : activationLabel}</b>{plan.note}</p>}
+              <div>
+                <a className="plan__price" href={href} aria-label={`${plan.name} ${precio} ${unidad}`}>{precio}<span>{unidad}</span></a>
+                {anual && plan.ahorroAnual && (
+                  <p className="plan__ahorro">{ahorroTexto.replace('{0}', plan.ahorroAnual)}</p>
+                )}
+              </div>
+              <a className="btn plan-cta" aria-label={(es ? "Ver plan " : "View plan ") + plan.name} href={href}>{es ? "Ver plan" : "View plan"}</a>
+              <details className="plan-benefits">
+                <summary>{es ? 'Qué incluye' : 'What’s included'}</summary>
+                <p className="plan__inherits">{plan.inherits}</p>
+                <ul className="plan__list">
+                  {plan.features.map(f => <li key={f.text}>{f.text}</li>)}
+                </ul>
+                {plan.note && <p className="plan__note"><b>{creator ? (es ? 'Ten en cuenta' : 'Please note') : activationLabel}</b>{plan.note}</p>}
+              </details>
             </article>
           );
         })}

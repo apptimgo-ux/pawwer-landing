@@ -2,7 +2,6 @@ import CostoCita from './costo-cita';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
 import { Header, Footer } from './site-ui';
 import { content, planHref, type Locale } from './site-content';
 import { solutions, solutionPath } from './solutions';
@@ -30,7 +29,7 @@ export function SolutionLinks({ locale, omit }: { locale: Locale; omit?: string 
   return <section className={'wrap '+css.links}>
     <h2>{locale === 'es' ? 'Cómo usar PAWWER' : 'Ways to use PAWWER'}</h2>
     <div>{solutions.filter(s => s[locale].slug !== omit).map(item =>
-      <a key={item.es.slug} href={solutionPath(item, locale)}>{item[locale].label} <ArrowUpRight size={17} aria-hidden /></a>)}</div>
+      <a key={item.es.slug} href={solutionPath(item, locale)}>{item[locale].label}</a>)}</div>
   </section>;
 }
 
@@ -46,12 +45,12 @@ export function Solution({ locale, slug }: { locale: Locale; slug: string }) {
     <main id="contenido" lang={es ? 'es-MX' : 'en'} className={css.page}>
       <div className={'wrap '+css.hero}>
         <div><strong>{t.label}</strong><h1>{t.title}</h1><p>{t.intro}</p>
-          <a href={home+'#planes'}>{es ? 'Comparar planes' : 'Compare plans'} <ArrowUpRight aria-hidden size={20}/></a>
+          <a href={home+'#planes'}>{es ? 'Comparar planes' : 'Compare plans'}</a>
         </div>
         <figure>{item.es.slug === 'analisis-anuncios' ? (
           <CostoCita es={es} />
         ) : <Image priority src={'/novedades/pawwer-2-0/'+item.image+'.jpg'} width={1196} height={item.image.endsWith('demo') ? 491 : 824} sizes="(max-width: 820px) 90vw, 600px" alt={es ? 'Vista de '+screen+' en PAWWER' : 'PAWWER '+t.label+' workspace in Spanish'} />}
-        <figcaption><a href={es ? '/novedades/pawwer-2-0' : '/en/news/pawwer-2-0'}>{es ? 'Ver el recorrido de PAWWER 2.0' : 'Explore the PAWWER 2.0 walkthrough'} ↗</a></figcaption></figure>
+        <figcaption><a href={es ? '/novedades/pawwer-2-0' : '/en/news/pawwer-2-0'}>{es ? 'Ver el recorrido de PAWWER 2.0' : 'Explore the PAWWER 2.0 walkthrough'}</a></figcaption></figure>
       </div>
       <div className={'wrap '+css.guide}>
         <div><h2>{es ? 'Paso a paso' : 'How it works'}</h2>
@@ -72,7 +71,7 @@ export function Solution({ locale, slug }: { locale: Locale; slug: string }) {
         </section>
       )}
       <section className={'wrap '+css.faq}><h2>{t.question}</h2><p>{t.answer}</p>
-        <a href={planHref(locale, plan.slug)}>{es ? 'Ver qué incluye ' : 'Explore the features of '}{plan.name} ↗</a>
+        <a href={planHref(locale, plan.slug)}>{es ? 'Ver qué incluye ' : 'Explore the features of '}{plan.name}</a>
       </section>
       <SolutionLinks locale={locale} omit={slug}/>
     </main>

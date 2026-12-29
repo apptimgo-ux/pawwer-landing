@@ -8,24 +8,15 @@ import type { Documento } from './legal-view';
  * QUÉ DECIDIÓ LA PERSONA DUEÑA (18 de septiembre de 2026)
  *
  * · Quien vende y responde es **Pawwer S.A.S de C.V.**, con domicilio en
- *   Culiacán. Dodo Payments es el revendedor autorizado que cobra
- *   (merchant of record): la tarjeta nunca toca a PAWWER.
- *
- *   ⚠️ Decía Paddle hasta el 19 de septiembre de 2026, cuando Paddle
- *   rechazó la cuenta y el cobro se rehízo sobre Dodo. Aquí va el nombre
- *   comercial y NO una razón social inventada: la entidad exacta que
- *   factura es la que aparece en el comprobante que Dodo emite, y ese
- *   dato se confirma con la primera factura real, no antes.
+ *   Culiacán.
  * · **No hay reembolsos discrecionales.** Se cancela cuando se quiera y el
  *   servicio sigue hasta que termina el periodo ya pagado. Lo que la ley
- *   obliga a devolver —o lo que Dodo devuelva por su cuenta como
- *   vendedor— no se puede quitar con una política, y aquí se dice.
+ *   obliga a devolver y las resoluciones de disputas se respetan.
  *
  * ============================================================
  * POR QUÉ ESTÁ ESCRITO ASÍ
  *
- * Estos textos los lee un cliente y los lee quien verifica la cuenta de
- * Dodo. Nada de «pendiente de confirmar»: lo que no se sabe no se
+ * Lo que no se sabe no se
  * promete, y lo que se promete es lo que el producto hace hoy. Los precios
  * y el contacto salen de `content/settings.json`, para que cambiarlos en un
  * lugar los cambie en todas partes.
@@ -49,7 +40,7 @@ const Crm = () => <a href={CRM_URL}>crm.pawwerapp.com</a>;
 
 export const terminos: Record<'es' | 'en', Documento> = {
   es: {
-    back: '← Volver a PAWWER',
+    back: 'Volver a PAWWER',
     label: 'Términos',
     h1: 'Las reglas del servicio, sin letras chiquitas.',
     lead: `Términos y condiciones de uso de PAWWER. Vigentes desde el ${REVISION.es}.`,
@@ -66,7 +57,7 @@ export const terminos: Record<'es' | 'en', Documento> = {
         ps: [
           'PAWWER es un CRM con automatización de marketing para pequeñas y medianas empresas: concentra los mensajes de tus canales conectados, guarda a tus contactos y su conversación, agenda citas, arma cotizaciones y contratos, mide resultados y ofrece un asistente de inteligencia artificial que contesta y califica prospectos.',
           'Lo que cada plan incluye —integrantes del equipo, canales y créditos de IA— se muestra en la página de planes y dentro de tu cuenta. Algunas funciones se venden aparte como complementos y aparecen solo si están dados de alta.',
-          <>Si se te acaban los créditos de IA del mes, quien administra la cuenta puede comprar <strong>paquetes de créditos extra</strong> en Mi empresa → Tu plan y créditos: son de pago único con tarjeta en el checkout de Dodo Payments, más impuestos; se usan después de los del mes y no caducan mientras tu cuenta esté activa.</>,
+          <>Si se te acaban los créditos de IA del mes, quien administra la cuenta puede comprar <strong>paquetes de créditos extra</strong> en Mi empresa → Tu plan y créditos: son de pago único con tarjeta en la pantalla de pago, más impuestos; se usan después de los del mes y no caducan mientras tu cuenta esté activa.</>,
           'PAWWER es una herramienta: no garantiza ventas, resultados comerciales ni la aprobación de ninguna plataforma de terceros (Meta, Google, WhatsApp u otras), cuyas reglas y disponibilidad no controlamos.',
         ],
       },
@@ -82,14 +73,14 @@ export const terminos: Record<'es' | 'en', Documento> = {
         ps: [
           <>Los planes se cobran por mes en dólares estadounidenses: Esencial {PRECIOS.esencial}, Crecimiento {PRECIOS.crecimiento} y Escala {PRECIOS.escala}. <strong>Los precios no incluyen impuestos</strong>: en el checkout se suman los que apliquen a tu país —en México, el IVA— y los ves antes de pagar.</>,
           'La suscripción se renueva sola cada mes hasta que la canceles. Si cambiamos el precio de tu plan te avisamos con al menos 30 días de anticipación y el precio nuevo aplica hasta tu siguiente renovación.',
-          'Si un cobro no pasa, Dodo lo reintenta durante unos días. Mientras tanto sigues entrando con un aviso en pantalla; si no se resuelve, la cuenta queda sin acceso al servicio de paga y tus datos se conservan según la política de privacidad.',
+          'Si un cobro no pasa, el proveedor de pago puede volver a intentarlo durante unos días. Mientras tanto sigues entrando con un aviso en pantalla; si no se resuelve, la cuenta queda sin acceso al servicio de paga y tus datos se conservan según la política de privacidad.',
         ],
       },
       {
-        h2: 'Quién cobra: Dodo Payments',
+        h2: 'Pagos y comprobantes',
         ps: [
-          <>El pago lo procesa <strong>Dodo Payments</strong> como revendedor autorizado (<em>merchant of record</em>) de PAWWER. Dodo te vende la suscripción, emite el comprobante y trata los datos de tu tarjeta bajo sus propios términos; PAWWER nunca ve ni guarda el número de tu tarjeta. La entidad que factura y sus datos fiscales son los que aparecen en ese comprobante.</>,
-          <>Tus recibos y facturas viven en el portal de Dodo, al que entras desde Mi empresa → Tu plan y créditos. Si la factura va a nombre de tu empresa, marca <em>«Purchasing as a business»</em> en el checkout y escribe tu RFC y tu razón social <strong>antes de pagar</strong>: después del cobro ya no se pueden cambiar en esa factura.</>,
+          <>El pago se procesa a través de <strong>PayPal o Mercado Pago</strong>, según la opción de pago. Cada proveedor trata tus datos de pago conforme a sus propios términos. PAWWER no guarda el número de tu tarjeta.</>,
+          <>Consulta los datos de quien emite el comprobante en el propio documento. Si necesitas una factura a nombre de tu empresa, revisa los datos de facturación antes de pagar.</>,
         ],
       },
       {
@@ -103,7 +94,7 @@ export const terminos: Record<'es' | 'en', Documento> = {
       {
         h2: 'Cancelación y reembolsos',
         ps: [
-          <>Puedes cancelar cuando quieras desde Mi empresa → Tu plan y créditos, y sigues usando PAWWER hasta que termina el periodo que ya pagaste. <strong>No hacemos reembolsos por periodos ya cobrados</strong>, salvo lo que la ley te dé o lo que Dodo resuelva como vendedor. El detalle está en la <a href="/reembolsos">política de reembolso y cancelación</a>.</>,
+          <>Puedes cancelar cuando quieras desde Mi empresa → Tu plan y créditos, y sigues usando PAWWER hasta que termina el periodo que ya pagaste. <strong>No hacemos reembolsos por periodos ya cobrados</strong>, salvo lo que la ley te dé o lo que se resuelva conforme a las condiciones del proveedor de pago. El detalle está en la <a href="/reembolsos">política de reembolso y cancelación</a>.</>,
         ],
       },
       {
@@ -165,7 +156,7 @@ export const terminos: Record<'es' | 'en', Documento> = {
     ],
   },
   en: {
-    back: '← Back to PAWWER',
+    back: 'Back to PAWWER',
     label: 'Terms',
     h1: 'The rules of the service, no fine print.',
     lead: `Terms and conditions for using PAWWER. In force since ${REVISION.en}.`,
@@ -182,7 +173,7 @@ export const terminos: Record<'es' | 'en', Documento> = {
         ps: [
           'PAWWER is a CRM with marketing automation for small and medium businesses: it brings together the messages from your connected channels, keeps your contacts and their conversation, books appointments, builds quotes and contracts, measures results, and offers an AI assistant that replies to and qualifies prospects.',
           'What each plan includes — team members, channels and AI credits — is shown on the plans page and inside your account. Some features are sold separately as add-ons and only appear once they are enabled for your account.',
-          <>If you run out of AI credits for the month, whoever administers the account can buy <strong>extra credit packs</strong> in My company → Your plan and credits: they are a one-time card payment in the Dodo Payments checkout, plus taxes; they are used after the monthly ones and do not expire while your account is active.</>,
+          <>If you run out of AI credits for the month, whoever administers the account can buy <strong>extra credit packs</strong> in My company → Your plan and credits: they are a one-time card payment at checkout, plus taxes; they are used after the monthly ones and do not expire while your account is active.</>,
           'PAWWER is a tool: it does not guarantee sales, business results or approval by any third-party platform (Meta, Google, WhatsApp or others), whose rules and availability we do not control.',
         ],
       },
@@ -198,14 +189,14 @@ export const terminos: Record<'es' | 'en', Documento> = {
         ps: [
           <>Plans are billed monthly in US dollars: Essential {PRECIOS.esencial}, Growth {PRECIOS.crecimiento} and Scale {PRECIOS.escala}. <strong>Prices exclude taxes</strong>: any taxes that apply in your country are added at checkout and shown before you pay.</>,
           'The subscription renews automatically every month until you cancel. If we change the price of your plan we will tell you at least 30 days in advance and the new price applies from your next renewal.',
-          'If a charge fails, Dodo retries it over a few days. Meanwhile you keep signing in with a notice on screen; if it is not resolved, the account loses access to the paid service and your data is kept as described in the privacy policy.',
+          'If a charge fails, the payment provider may retry it over the next few days. Meanwhile you keep signing in with a notice on screen; if it is not resolved, the account loses access to the paid service and your data is kept as described in the privacy policy.',
         ],
       },
       {
-        h2: 'Who charges you: Dodo Payments',
+        h2: 'Payments and receipts',
         ps: [
-          <>Payments are processed by <strong>Dodo Payments</strong> as PAWWER&rsquo;s authorized reseller and merchant of record. Dodo sells you the subscription, issues the receipt and handles your card data under its own terms; PAWWER never sees or stores your card number. The invoicing entity and its tax details are the ones shown on that receipt.</>,
-          'Your receipts and invoices live in Dodo’s portal, which you open from My company → Your plan and credits. If the invoice has to be in your company’s name, tick “Purchasing as a business” at checkout and enter your tax ID and legal name before paying: once the charge goes through they cannot be changed on that invoice.',
+          <>Payments are processed through <strong>PayPal or Mercado Pago</strong>, depending on the payment option. Each provider handles your payment information under its own terms. PAWWER does not store your card number.</>,
+          'Check your receipt for the issuer’s details. If you need an invoice in your company’s name, review the billing information before paying.',
         ],
       },
       {
@@ -219,7 +210,7 @@ export const terminos: Record<'es' | 'en', Documento> = {
       {
         h2: 'Cancellation and refunds',
         ps: [
-          <>You can cancel any time from My company → Your plan and credits, and you keep using PAWWER until the period you already paid for ends. <strong>We do not refund periods already charged</strong>, except where the law gives you that right or Dodo decides otherwise as the seller. The detail is in the <a href="/en/refunds">refund and cancellation policy</a>.</>,
+          <>You can cancel any time from My company → Your plan and credits, and you keep using PAWWER until the period you already paid for ends. <strong>We do not refund periods already charged</strong>, except where the law gives you that right or the payment provider’s terms lead to a different decision. The detail is in the <a href="/en/refunds">refund and cancellation policy</a>.</>,
         ],
       },
       {
@@ -288,7 +279,7 @@ export const terminos: Record<'es' | 'en', Documento> = {
 
 export const reembolsos: Record<'es' | 'en', Documento> = {
   es: {
-    back: '← Volver a PAWWER',
+    back: 'Volver a PAWWER',
     label: 'Reembolsos',
     h1: 'Cancelas cuando quieras. Lo cobrado no se devuelve.',
     lead: `Política de reembolso y cancelación de PAWWER. Vigente desde el ${REVISION.es}.`,
@@ -306,7 +297,7 @@ export const reembolsos: Record<'es' | 'en', Documento> = {
       {
         h2: 'Cómo cancelar',
         ps: [
-          <>Dentro de PAWWER: Mi empresa → Tu plan y créditos → Cancelar suscripción. También puedes hacerlo desde el portal de Dodo, al que entras desde esa misma pantalla, o escribiéndonos a <Correo asunto="Cancelar suscripción" /> desde el correo con el que administras la cuenta.</>,
+          <>Dentro de PAWWER: Mi empresa → Tu plan y créditos → Cancelar suscripción. También puedes escribirnos a <Correo asunto="Cancelar suscripción" /> desde el correo con el que administras la cuenta.</>,
           'La cancelación surte efecto al final del periodo que ya pagaste. No hay penalización, ni permanencia, ni llamada de retención.',
         ],
       },
@@ -323,7 +314,7 @@ export const reembolsos: Record<'es' | 'en', Documento> = {
           <><strong>No devolvemos periodos ya cobrados</strong>, ni completos ni en proporción, incluyendo el caso de que no hayas usado el servicio durante ese mes. El modelo es mensual y sin permanencia: si algo no te sirve, cancelas y dejas de pagar el mes siguiente.</>,
           'Los paquetes de créditos extra son de pago único y tampoco se reembolsan, se hayan usado o no. No caducan mientras tu cuenta esté activa; si la cierras, los que no usaste se pierden.',
           'Sí corregimos lo que salió mal: un cobro duplicado, un cargo después de haber cancelado, un cobro a una cuenta que no es tuya o un cobro por un monto distinto al del plan contratado. Escríbenos y lo resolvemos.',
-          <>Dodo Payments, como vendedor de la transacción, puede resolver una solicitud o una disputa conforme a sus propias condiciones, incluso cuando nuestra política diga otra cosa.</>,
+          <>El proveedor de pago puede resolver una solicitud o una disputa conforme a sus propias condiciones, incluso cuando nuestra política diga otra cosa.</>,
         ],
       },
       {
@@ -336,7 +327,7 @@ export const reembolsos: Record<'es' | 'en', Documento> = {
       {
         h2: 'Cambios de plan',
         ps: [
-          'Puedes subir o bajar de plan cuando quieras desde Mi empresa. Al subir se cobra hoy la diferencia proporcional por lo que queda del mes; al bajar, el saldo a favor se aplica a los siguientes cobros. El monto exacto lo calcula Dodo y se te muestra antes de confirmar.',
+          'Puedes subir o bajar de plan cuando quieras desde Mi empresa. Al subir se cobra hoy la diferencia proporcional por lo que queda del mes; al bajar, el saldo a favor se aplica a los siguientes cobros. El monto exacto se te muestra antes de confirmar.',
         ],
       },
       {
@@ -348,7 +339,7 @@ export const reembolsos: Record<'es' | 'en', Documento> = {
     ],
   },
   en: {
-    back: '← Back to PAWWER',
+    back: 'Back to PAWWER',
     label: 'Refunds',
     h1: 'Cancel whenever you want. Charged periods are not refunded.',
     lead: `PAWWER refund and cancellation policy. In force since ${REVISION.en}.`,
@@ -366,7 +357,7 @@ export const reembolsos: Record<'es' | 'en', Documento> = {
       {
         h2: 'How to cancel',
         ps: [
-          <>Inside PAWWER: My company → Your plan and credits → Cancel subscription. You can also do it from Dodo&rsquo;s portal, which you open from that same screen, or by writing to <Correo asunto="Cancel subscription" /> from the email that administers the account.</>,
+          <>Inside PAWWER: My company → Your plan and credits → Cancel subscription. You can also write to <Correo asunto="Cancel subscription" /> from the email that administers the account.</>,
           'Cancellation takes effect at the end of the period you already paid for. There is no penalty, no minimum term and no retention call.',
         ],
       },
@@ -383,7 +374,7 @@ export const reembolsos: Record<'es' | 'en', Documento> = {
           <><strong>We do not refund periods already charged</strong>, in full or pro rata, including where you did not use the service during that month. The model is monthly with no minimum term: if something does not work for you, cancel and you stop paying from the next month.</>,
           'Extra credit packs are one-time payments and are not refunded either, whether or not you used them. They do not expire while your account is active; if you close it, unused credits are lost.',
           'We do fix what went wrong: a duplicate charge, a charge after you cancelled, a charge to an account that is not yours, or a charge for an amount different from your plan. Write to us and we will sort it out.',
-          'Dodo Payments, as the seller of record for the transaction, may resolve a request or a dispute under its own terms, even where our policy says otherwise.',
+          'The payment provider may resolve a request or a dispute under its own terms, even where our policy says otherwise.',
         ],
       },
       {
@@ -396,7 +387,7 @@ export const reembolsos: Record<'es' | 'en', Documento> = {
       {
         h2: 'Plan changes',
         ps: [
-          'You can upgrade or downgrade at any time from My company. On an upgrade, the prorated difference for the rest of the month is charged today; on a downgrade, the credit is applied to your next charges. Dodo calculates the exact amount and shows it to you before you confirm.',
+          'You can upgrade or downgrade at any time from My company. On an upgrade, the prorated difference for the rest of the month is charged today; on a downgrade, the credit is applied to your next charges. You see the exact amount before you confirm.',
         ],
       },
       {
@@ -428,7 +419,7 @@ export const REVISION_TRATAMIENTO = { es: '21 de septiembre de 2026', en: 'Septe
 
 export const tratamiento: Record<'es' | 'en', Documento> = {
   es: {
-    back: '← Volver a PAWWER',
+    back: 'Volver a PAWWER',
     label: 'Encargo de datos',
     h1: 'Tus contactos, cuidados como si fueran nuestros.',
     lead: `Contrato de encargo de tratamiento de datos personales entre tu negocio y ${EMPRESA}. Vigente desde el ${REVISION_TRATAMIENTO.es}.`,
@@ -479,7 +470,7 @@ export const tratamiento: Record<'es' | 'en', Documento> = {
           'Kie.ai — la generación de imágenes con IA: recibe la instrucción del diseño y las fotos que tú eliges, no los datos de tus contactos.',
           'Resend — los correos del sistema, como autorizar un equipo nuevo; se mandan a las personas de tu equipo, no a tus contactos (Estados Unidos).',
           'OpenFreeMap — los mosaicos del mapa; no recibe datos de tus contactos.',
-          'Dodo Payments — cobra tu suscripción como revendedor autorizado; no recibe datos de tus contactos.',
+          'PayPal y Mercado Pago — procesan los pagos de tu suscripción sin recibir datos de tus contactos.',
           'Las plataformas que conectas (Meta, WhatsApp, Google, TikTok y otras) no son subencargados de PAWWER: son servicios tuyos, con sus propios términos y su propia responsabilidad sobre lo que tratan.',
           'Si eliges un pixel de Meta en Conexiones, PAWWER le avisa a Meta, a través de Zernio, cuando uno de tus leads llega, agenda una cita, asiste o cierra, para que tus anuncios encuentren a más personas parecidas a quienes sí compran. Con cada aviso van el correo, el teléfono y el nombre del lead cifrados (SHA-256) —nunca en texto plano— y, si llegó por un formulario de Meta, el identificador de ese formulario. Solo se manda al pixel de tu propia cuenta de anuncios, y lo apagas quitando el pixel en Conexiones.',
           <>Si agregamos o cambiamos un subencargado, lo publicamos en esta página con su fecha al menos 15 días antes de que empiece a tratar datos. Si tienes una objeción razonable, escríbenos a <Correo asunto="Subencargados" />: lo resolvemos contigo o puedes cancelar sin penalización.</>,
@@ -527,7 +518,7 @@ export const tratamiento: Record<'es' | 'en', Documento> = {
     ],
   },
   en: {
-    back: '← Back to PAWWER',
+    back: 'Back to PAWWER',
     label: 'Data processing',
     h1: 'Your contacts, protected as if they were ours.',
     lead: `Data processing agreement between your business and ${EMPRESA}. In force since ${REVISION_TRATAMIENTO.en}.`,
@@ -578,7 +569,7 @@ export const tratamiento: Record<'es' | 'en', Documento> = {
           'Kie.ai — AI image generation: it receives the design instruction and the photos you choose, not your contacts’ data.',
           'Resend — system emails, such as authorizing a new device; they go to the people on your team, not to your contacts (United States).',
           'OpenFreeMap — map tiles; it receives no data about your contacts.',
-          'Dodo Payments — bills your subscription as authorized reseller; it receives no data about your contacts.',
+          'PayPal and Mercado Pago — process subscription payments without receiving your contacts’ data.',
           'The platforms you connect (Meta, WhatsApp, Google, TikTok and others) are not PAWWER sub-processors: they are your services, with their own terms and their own responsibility for what they process.',
           'If you choose a Meta pixel in Connections, PAWWER tells Meta, through Zernio, when one of your leads arrives, books an appointment, shows up or closes, so your ads find more people like those who actually buy. Each notice carries the lead\'s email, phone and name encrypted (SHA-256) — never in plain text — and, if they came through a Meta form, that form\'s identifier. It only goes to the pixel of your own ad account, and you turn it off by removing the pixel in Connections.',
           <>If we add or change a sub-processor, we publish it on this page with its date at least 15 days before it starts processing data. If you have a reasonable objection, write to <Correo asunto="Sub-processors" />: we work it out with you or you can cancel without penalty.</>,
@@ -634,14 +625,14 @@ export const tratamiento: Record<'es' | 'en', Documento> = {
 /*
  * La beta: un código abre la cuenta SIN tarjeta por 15 días, con todo lo
  * de Escala y los créditos de IA a cuenta de PAWWER (decisión de la
- * persona dueña). Al terminar se elige plan y se paga en Dodo. Lo que dice
+ * persona dueña). Al terminar se elige plan y se paga. Lo que dice
  * aquí es lo que hace `canjear_codigo_beta()` en el CRM (migración 65).
  */
 export const REVISION_BETA = { es: '21 de septiembre de 2026', en: 'September 21, 2026' };
 
 export const programaBeta: Record<'es' | 'en', Documento> = {
   es: {
-    back: '← Volver a PAWWER',
+    back: 'Volver a PAWWER',
     label: 'Programa beta',
     h1: 'Entra antes que nadie, sin tarjeta.',
     lead: `Términos del programa beta de PAWWER. Vigentes desde el ${REVISION_BETA.es}.`,
@@ -664,7 +655,7 @@ export const programaBeta: Record<'es' | 'en', Documento> = {
       {
         h2: 'Cuando termina',
         ps: [
-          'Dentro de la aplicación ves cuántos días te quedan y qué día termina. Para seguir usando PAWWER después, eliges tu plan y lo pagas con tarjeta en el checkout de Dodo Payments. La beta cuenta como tu prueba: el cobro empieza el día que activas tu plan, también si lo activas antes de que la beta termine.',
+          'Dentro de la aplicación ves cuántos días te quedan y qué día termina. Para seguir usando PAWWER después, eliges tu plan y lo pagas con tarjeta. La beta cuenta como tu prueba: el cobro empieza el día que activas tu plan, también si lo activas antes de que la beta termine.',
           <><strong>No hay cobro automático al terminar la beta</strong>: como no registraste tarjeta, nada se cobra si no eliges un plan. Tu cuenta queda en pausa y tus contactos, conversaciones y ajustes se conservan para cuando elijas uno. Si no lo eliges en 90 días podemos cerrarla, y sus datos se borran en los plazos del <a href="/privacidad">aviso de privacidad</a>; si prefieres que la cerremos antes, escríbenos a <Correo asunto="Cerrar mi cuenta" />.</>,
         ],
       },
@@ -690,7 +681,7 @@ export const programaBeta: Record<'es' | 'en', Documento> = {
     ],
   },
   en: {
-    back: '← Back to PAWWER',
+    back: 'Back to PAWWER',
     label: 'Beta program',
     h1: 'Get in before anyone else, no card needed.',
     lead: `PAWWER beta program terms. In force since ${REVISION_BETA.en}.`,
@@ -713,7 +704,7 @@ export const programaBeta: Record<'es' | 'en', Documento> = {
       {
         h2: 'When it ends',
         ps: [
-          'Inside the application you see how many days you have left and the day it ends. To keep using PAWWER afterwards, you choose your plan and pay for it by card in the Dodo Payments checkout. The beta counts as your trial: billing starts the day you activate your plan, also if you activate it before the beta ends.',
+          'Inside the application you see how many days you have left and the day it ends. To keep using PAWWER afterwards, you choose your plan and pay for it by card. The beta counts as your trial: billing starts the day you activate your plan, also if you activate it before the beta ends.',
           <><strong>There is no automatic charge when the beta ends</strong>: since you did not register a card, nothing is charged if you do not choose a plan. Your account is paused and your contacts, conversations and settings are kept for when you choose one. If you do not choose one within 90 days we may close it, and its data is deleted within the periods of the <a href="/en/privacy">privacy policy</a>; if you would rather have us close it sooner, write to <Correo asunto="Close my account" />.</>,
         ],
       },
