@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import VentasWhatsApp from './ventas-whatsapp';
+import BotonVentas from './ventas-chat';
 import { cicloInicial } from './planes-con-periodo';
 
 export default function PrecioDelPlan({
@@ -64,7 +64,7 @@ export default function PrecioDelPlan({
       {!sinPrecio && <p className="payment-note">{en ? 'Prices before tax. Review the total and available payment methods, including PayPal or Mercado Pago, in the CRM.' : 'Precios antes de impuestos. Revisa el total y los métodos disponibles, como PayPal o Mercado Pago, en el CRM.'}</p>}
       <div className="plan-detail__actions">
         <a className="btn plan-cta" href={hrefFinal}>{etiqueta}</a>
-        <VentasWhatsApp en={en} label={etiquetaVentas} plan={nombrePlan} annual={conAnual} />
+        <BotonVentas en={en} label={etiquetaVentas} plan={nombrePlan} annual={conAnual} />
       </div>
     </>
   );

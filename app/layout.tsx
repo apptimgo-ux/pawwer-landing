@@ -11,6 +11,7 @@ import PasarUtms from './pasar-utms';
 import ContadorVisitas from './contador-visitas';
 import PixelMeta from './pixel-meta';
 import CtaFija from './cta-fija';
+import { ChatVentas } from './ventas-chat';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.pawwerapp.com'),
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="es-MX">
       <body>
-        {children}
+        <ChatVentas>{children}</ChatVentas>
         <noscript><style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style></noscript>
         <Reveal />
         <CookiePreferences />
