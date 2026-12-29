@@ -29,6 +29,7 @@ function esContent() {
         h2: 'Qué información se utiliza',
         ps: [
           'Esta landing no contiene formularios de registro ni solicita tarjetas. Si decides contactarnos por correo o teléfono, compartes los datos que incluyas en tu comunicación, por ejemplo tu nombre, correo, empresa y necesidades comerciales. Evita enviar contraseñas, tarjetas o información sensible.',
+          'Puedes preguntar por el chat sin identificarte. PAWWER guarda tus mensajes en el CRM y, si los compartes, tu nombre y WhatsApp para atender tu consulta. Pueden responder Autopilot o nuestro equipo. El chat usa una clave de sesión en esta pestaña durante un máximo de 24 horas.',
           'El alojamiento procesa datos técnicos —dirección IP, fecha de acceso e información del navegador— para entregar el sitio y cuidar su seguridad.',
           'Dentro del CRM se tratan además los datos de tu cuenta y de tu equipo (nombre, correo, teléfono, rol y los equipos desde los que entras) y la información que tú cargas sobre tus contactos: nombre, teléfono, correo, lo que contestaron en tus formularios y las conversaciones de los canales que conectes. Esa información es tuya; PAWWER la trata para prestarte el servicio.',
         ],
@@ -102,6 +103,7 @@ function enContent() {
         h2: 'What information is used',
         ps: [
           'This landing page has no registration forms and does not request card details. If you choose to contact us by email or phone, you share the data you include in your message, such as your name, email, company and commercial needs. Avoid sending passwords, cards or sensitive information.',
+          'You can ask questions in the chat without identifying yourself. PAWWER stores your messages in its CRM and, if provided, your name and WhatsApp number to handle your inquiry. Autopilot or our team can reply. The chat uses a session key in this tab for up to 24 hours.',
           'The hosting provider processes technical data —IP address, access date and browser information— to deliver the site and keep it secure.',
           'Inside the CRM we also process your account and team data (name, email, phone, role and the devices you sign in from) and the information you upload about your contacts: name, phone, email, what they answered in your forms and the conversations from the channels you connect. That information is yours; PAWWER processes it to provide the service.',
         ],

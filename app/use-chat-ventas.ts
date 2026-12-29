@@ -5,7 +5,11 @@ type Message = {
   id: string; side: 'visitor' | 'team' | 'assistant'; text: string; at: string; requestId?: string;
 };
 type Failure = 'expired' | 'limited' | 'offline' | 'invalid';
-type Draft = { text: string; name?: string; phone?: string };
+type Details = { name?: string; phone?: string };
+type Draft = { text: string } & Details;
+type Profile = { hasName: boolean; hasPhone: boolean };
+type Thread = { messages: Message[]; profile: Profile };
+const EMPTY_PROFILE = { hasName: false, hasPhone: false };
 
 const API = 'https://crm.pawwerapp.com/api/landing/chat';
 const LAST_SEEN = SESSION_KEY + ':seen';
@@ -31,7 +35,7 @@ function isMessage(m: Message) {
 
 // La sesión viaja solo en el cuerpo POST. No se envían cookies, URL, UTM ni
 // el texto de la conversación a servicios de analítica.
-async function request(data: object, controller: AbortController): Promise<Message[]> {
+async function request(data: object, controller: AbortController): Promise<Thread> {
   const timer = setTimeout(() => controller.abort(), 15_000);
   try {
     const result = await fetch(API, {
@@ -48,7 +52,9 @@ async function request(data: object, controller: AbortController): Promise<Messa
     if (dataOut?.ok !== true || !Array.isArray(dataOut.messages) || !dataOut.messages.every(isMessage)) {
       throw new Error('offline');
     }
-    return dataOut.messages;
+    const profile = dataOut.profile;
+    if (typeof profile?.hasName !== 'boolean' || typeof profile?.hasPhone !== 'boolean') throw new Error('offline');
+    return { messages: dataOut.messages, profile };
   } finally { clearTimeout(timer); }
 }
 
@@ -67,6 +73,9 @@ export function useChatVentas({ open, en, plan, annual }: Selection & { open: bo
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState<string | null>(null);
   const [seen, setSeen] = useState(() => stored(LAST_SEEN));
+  const [profile, setProfile] = useState<Profile>(EMPTY_PROFILE);
+  const [saving, setSaving] = useState(false);
+  const [profileError, setProfileError] = useState<Failure | null>(null);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<Failure | null>(null);
   const [readError, setReadError] = useState<Failure | null>(null);
@@ -81,11 +90,14 @@ export function useChatVentas({ open, en, plan, annual }: Selection & { open: bo
     store(LAST_SEEN, '');
     setToken('');
     setMessages([]);
+    setProfile(EMPTY_PROFILE);
+    setProfileError(null);
     setSeen('');
     pending.current = null;
   }
 
-  const receive = useCallback((next: Message[]) => {
+  const receive = useCallback(({messages: next, profile: updated}: Thread) => {
+    setProfile(prev => prev.hasName === updated.hasName && prev.hasPhone === updated.hasPhone ? prev : updated);
     setReadError(null);
     setMessages(prev => prev.length === next.length && prev.at(-1)?.id === next.at(-1)?.id ? prev : next);
     const sent = pending.current;
@@ -110,7 +122,7 @@ export function useChatVentas({ open, en, plan, annual }: Selection & { open: bo
   }, [open, lastReply]);
 
   useEffect(() => {
-    if (!token || sending || expired || (waitingForFirst && sendError && sendError !== 'offline')) return;
+    if (!token || sending || saving || expired || (waitingForFirst && sendError && sendError !== 'offline')) return;
     let timer: ReturnType<typeof setTimeout>;
     let inFlight: AbortController | null;
     let misses = 0;
@@ -131,7 +143,7 @@ export function useChatVentas({ open, en, plan, annual }: Selection & { open: bo
         if (inFlight !== current || sendingNow.current) return;
         receive(next);
         backoff = 0;
-        const id = next.at(-1)?.id || '';
+        const id = next.messages.at(-1)?.id || '';
         misses = id === lastId ? misses + 1 : 0;
         lastId = id;
         delay = open ? (misses < 20 ? 3000 : 12_000) : (misses < 8 ? 12_000 : 45_000);
@@ -160,7 +172,35 @@ export function useChatVentas({ open, en, plan, annual }: Selection & { open: bo
       document.removeEventListener('visibilitychange', read);
       window.removeEventListener('online', read);
     };
-  }, [token, sending, expired, open, receive, sendError, waitingForFirst]);
+  }, [token, sending, saving, expired, open, receive, sendError, waitingForFirst]);
+
+  async function addProfile(details: Details) {
+    if (!token || expired || sendingNow.current) return false;
+    const name = profile.hasName ? undefined : details.name?.trim() || undefined;
+    const phone = profile.hasPhone ? undefined : details.phone?.trim() || undefined;
+    if (!name && !phone) return false;
+    sendingNow.current = true;
+    setSaving(true);
+    setProfileError(null);
+    try {
+      const updated = await request({ action: 'profile', token, name, phone }, new AbortController());
+      receive(updated);
+      if ((name && !updated.profile.hasName) || (phone && !updated.profile.hasPhone)) {
+        throw new Error('invalid');
+      }
+      return true;
+    } catch (error) {
+      const issue = failure(error);
+      if (issue === 'expired' || (error instanceof Error && error.message === 'not_found')) {
+        forget();
+        setReadError('expired');
+      } else setProfileError(issue);
+      return false;
+    } finally {
+      sendingNow.current = false;
+      setSaving(false);
+    }
+  }
 
   async function send({ text, name, phone }: Draft) {
     text = text.trim();
@@ -196,6 +236,7 @@ export function useChatVentas({ open, en, plan, annual }: Selection & { open: bo
 
   return {
     messages, draft, setDraft, send, sending, sendError, readError, expired,
+    profile, addProfile, saving, profileError, clearProfileError: () => setProfileError(null),
     active: Boolean(token), unread: Boolean(lastReply && lastReply !== seen),
     restart() {
       forget();
