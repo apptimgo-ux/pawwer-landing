@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import VentasWhatsApp from './ventas-whatsapp';
 import { cicloInicial } from './planes-con-periodo';
 
 export default function PrecioDelPlan({
   en, precio, precioAnual, ahorro, unidad, unidadAnual, ahorroTexto,
-  href, etiqueta, hrefVentas, etiquetaVentas, sinPrecio = false,
+  href, etiqueta, nombrePlan, etiquetaVentas, sinPrecio = false,
 }: {
   en: boolean;
   precio: string;
@@ -16,7 +17,7 @@ export default function PrecioDelPlan({
   ahorroTexto: string;
   href: string;
   etiqueta: string;
-  hrefVentas: string;
+  nombrePlan: string;
   etiquetaVentas: string;
   /** El CTA repetido al pie: los mismos botones, sin repetir el precio. */
   sinPrecio?: boolean;
@@ -63,7 +64,7 @@ export default function PrecioDelPlan({
       {!sinPrecio && <p className="payment-note">{en ? 'Prices before tax. Review the total and available payment methods, including PayPal or Mercado Pago, in the CRM.' : 'Precios antes de impuestos. Revisa el total y los métodos disponibles, como PayPal o Mercado Pago, en el CRM.'}</p>}
       <div className="plan-detail__actions">
         <a className="btn plan-cta" href={hrefFinal}>{etiqueta}</a>
-        <a className="textlink" href={hrefVentas}>{etiquetaVentas}</a>
+        <VentasWhatsApp en={en} label={etiquetaVentas} plan={nombrePlan} annual={conAnual} />
       </div>
     </>
   );

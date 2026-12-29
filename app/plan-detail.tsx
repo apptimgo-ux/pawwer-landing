@@ -2,12 +2,12 @@ import { SolutionLinks } from './solution-view';
 import PrecioDelPlan from './precio-del-plan';
 import './planes-20.css';
 import { Header, Footer } from './site-ui';
-import { content, mailFor, CHECKOUT_URLS, CRM_URL, type Locale } from './site-content';
+import { content, CHECKOUT_URLS, CRM_URL, type Locale } from './site-content';
 
 export default function PlanDetail({ locale, slug }: { locale: Locale; slug: string }) {
   const t = content[locale];
   const c = t.planDetail;
-  const contact = mailFor(locale);
+
   const plan = t.plans.find(p => p.slug === slug);
   const homeHref = locale === 'es' ? '/' : '/en';
   const altHref = locale === 'es' ? `/en/plans/${slug}` : `/planes/${slug}`;
@@ -45,7 +45,7 @@ export default function PlanDetail({ locale, slug }: { locale: Locale; slug: str
       ahorroTexto={c.ahorroTexto || 'Te ahorras {0} al año'}
       href={primaryHref}
       etiqueta={primaryLabel}
-      hrefVentas={contact.plan(plan.name)}
+      nombrePlan={plan.name}
       etiquetaVentas={c.ctaSales}
     />
   );
@@ -102,7 +102,7 @@ export default function PlanDetail({ locale, slug }: { locale: Locale; slug: str
           ahorroTexto={c.ahorroTexto || ''}
           href={primaryHref}
           etiqueta={primaryLabel}
-          hrefVentas={contact.plan(plan.name)}
+          nombrePlan={plan.name}
           etiquetaVentas={c.ctaSales}
         />
         <SolutionLinks locale={locale} />

@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { planHref, type Locale, type Plan } from './site-content';
 import './planes-20.css';
+import VentasWhatsApp from './ventas-whatsapp';
+import sales from './ventas-whatsapp.module.css';
 
 import { promocionVigente } from './promociones-anuales';
 
@@ -98,6 +100,10 @@ export default function PlanesConPeriodo({
           </div>
         </section>
       ))}
+      </div>
+      <div className={sales.options}>
+        {es ? '¿Necesitas ayuda para elegir?' : 'Need help choosing a plan?'}{' '}
+        <VentasWhatsApp en={!es} label={es ? 'Hablar con ventas' : 'Talk to sales'} />
       </div>
     </>
   );

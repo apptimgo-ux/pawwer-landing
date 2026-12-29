@@ -133,11 +133,9 @@ export const content: Record<Locale, Content> = {
 const MAIL_SUBJECTS = {
   es: {
     agency: 'Quiero una propuesta de PAWWER Agencia',
-    plan: (name: string) => `Me interesa el plan ${name} de PAWWER`,
   },
   en: {
     agency: 'I would like a PAWWER Agencia proposal',
-    plan: (name: string) => `I'm interested in the PAWWER ${name} plan`,
   },
 };
 const mail = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
@@ -163,5 +161,5 @@ export const SIGNUP_URL = CRM_URL;
 
 export function mailFor(locale: Locale) {
   const s = MAIL_SUBJECTS[locale];
-  return { trial: SIGNUP_URL, agency: mail(s.agency), plan: (name: string) => mail(s.plan(name)) };
+  return { trial: SIGNUP_URL, agency: mail(s.agency) };
 }
