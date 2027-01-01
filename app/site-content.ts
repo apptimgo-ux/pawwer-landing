@@ -115,6 +115,15 @@ export function assemble(data: unknown, prices: Record<string, string> = PRICE_B
   const d = data as Content;
   return {
     ...d,
+    // Los importes de las FAQ se resuelven también en la vista del editor.
+    blocks: d.blocks.map(block => block?.type !== 'faq' ? block : {
+      ...block,
+      items: (Array.isArray(block.items) ? block.items : []).map(item => ({
+        ...item,
+        a: (typeof item?.a === 'string' ? item.a : '').replace(/\{\{price\.(content_creator|esencial|escala|empresarial)\}\}/g,
+          (_, slug: string) => prices[slug] || PRICE_BY_SLUG[slug]),
+      })),
+    }),
     plans: d.plans.map(p => ({
       ...p,
       price: prices[p.slug] ?? '',
@@ -124,9 +133,12 @@ export function assemble(data: unknown, prices: Record<string, string> = PRICE_B
   };
 }
 
+// El editor necesita los marcadores originales para previsualizar un cambio de precio.
+export const contentSource = { es: esData, en: enData };
+
 export const content: Record<Locale, Content> = {
-  es: assemble(esData),
-  en: assemble(enData),
+  es: assemble(contentSource.es),
+  en: assemble(contentSource.en),
 };
 
 // --- Correos ---

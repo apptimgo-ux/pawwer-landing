@@ -15,7 +15,12 @@ async function main(){
     assert.equal(url.origin,site);
     return url.pathname;
   });
-  assert.equal(new Set(paths).size,36);
+  assert.equal(paths.length,38);
+  assert.equal(new Set(paths).size,38);
+  const llms = await (await request('/llms.txt')).text();
+  assert(!llms.includes('{{price.'));
+  assert(llms.includes('PAWWER in English') && llms.includes('PAWWER en español'));
+  const settings = require('../content/settings.json');
   assert((await (await request('/robots.txt')).text()).includes(site+'/sitemap.xml'));
   const titles = new Set(), descriptions = new Set(), pages = new Map(), links = new Set();
   for(const path of paths) {
@@ -23,6 +28,18 @@ async function main(){
     assert.equal(response.status,200,path);
     const page = parse(await response.text());
     assert.equal(page.querySelectorAll('h1').length,1,path);
+    const english = path === '/en' || path.startsWith('/en/');
+    assert.equal(page.querySelector('html')?.getAttribute('lang'), english ? 'en' : 'es-MX', path);
+    assert(!page.text.includes('{{price.'),path);
+    if(path.endsWith('/pawwer-vs-kommo')){
+      assert(llms.includes(site+path),path);
+      assert(page.querySelector('a[href="https://www.kommo.com/buy/tariff/"]'),path);
+      assert(page.querySelector('main').text.includes('US'+settings.prices.esencial));
+    }
+    if(path.endsWith('/marketing-agencias') || path.endsWith('/agency-marketing')){
+      assert(page.querySelector('main a[href="'+(english?'/en':'/')+'#agencia"]'),path);
+      assert(!page.querySelector('main a[href$="/empresarial"]'),path);
+    }
     const title = page.querySelector('title')?.text;
     const desc = page.querySelector('meta[name=description]')?.getAttribute('content');
     assert(title && !titles.has(title),path+' title');
@@ -40,6 +57,10 @@ async function main(){
       assert.deepEqual(page.querySelectorAll('#faq summary').map(q=>q.text),faq.mainEntity.map(q=>q.name));
       assert.deepEqual(page.querySelectorAll('#faq details p').map(q=>q.text),faq.mainEntity.map(q=>q.acceptedAnswer.text));
       assert.equal(page.querySelectorAll('#planes [data-plan]').length,4);
+      for (const slug of ['esencial','content_creator','escala','empresarial']) {
+        assert(page.querySelector('#faq').text.includes('US'+settings.prices[slug]),slug);
+        assert(llms.includes('US'+settings.prices[slug]),slug);
+      }
       for (const a of page.querySelectorAll('a[href]')) {
         const url=new URL(a.getAttribute('href'),site+path);
         if(url.origin===site)links.add(url.pathname);
@@ -64,6 +85,7 @@ async function main(){
       const app=graph.find(g=>g['@type']==='SoftwareApplication');
       assert.equal(app?.offers?.url,site+path);
       assert(app.offers.price>0&&app.offers.priceCurrency==='USD');
+      assert.equal(app.applicationSubCategory, path.endsWith('/content_creator') ? 'Content creation' : 'CRM');
       assert(page.querySelector('main').text.replaceAll(',','').includes('$'+app.offers.price),path);
     }
   }
@@ -71,7 +93,7 @@ async function main(){
     assert.equal(alt['es-MX'],alt['x-default']);
     assert.equal(alt[url.startsWith(site+'/en/')||url===site+'/en'?'en':'es-MX'],url);
     for (const pair of Object.values(alt))assert.deepEqual(pages.get(pair),alt,url);
-    if(/\/(planes|plans|soluciones|solutions)\//.test(url))assert(links.has(new URL(url).pathname),url);
+    if(/\/(planes|plans|soluciones|solutions|comparar|compare)\//.test(url))assert(links.has(new URL(url).pathname),url);
   }
   for(const [country,cookie,language,expected] of [
     ['MX','','en-US',200],['US','locale=es','es-MX',307],['BR','','es',307],

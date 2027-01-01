@@ -1,6 +1,10 @@
 # SEO de la landing PAWWER
 
-## Alcance y evidencia
+## Revisión vigente
+
+Ver [el candidato de enero de 2027](GEO-2027-01.md) para la canónica de /en identificada en Search Console, el catálogo vigente, los dos layouts estáticos y la comparación propuesta. Las cifras y la estructura a continuación corresponden al diagnóstico anterior.
+
+## Alcance y evidencia histórica
 
 Base local c315a473d0003d47577c23b258a2d210a92cad80 de apptimgo-ux/pawwer-landing. GitHub registró [despliegue Vercel exitoso](https://vercel.com/pawwer-landing/pawwer-landing/GqaWNo1BSAJXMYQuHfDyTewLktvT). La portada pública devolvió el título esperado y el archivo /novedades/pawwer-2-0/inicio-demo.jpg coincidió byte a byte. Verificar la asignación del dominio al SHA en el equipo de la landing antes de publicar. El equipo del CRM es independiente.
 

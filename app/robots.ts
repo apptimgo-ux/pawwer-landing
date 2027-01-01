@@ -1,18 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from './seo';
 
-/**
- * ⚠️ La landing NO tenia `robots.txt`. Sin el, un buscador rastrea lo
- * que encuentra — incluida `/editor-preview`, que es la vista previa del
- * editor de contenido y no es una pagina del sitio.
- *
- * ⚠️ Los rastreadores de los modelos de lenguaje se dejan ENTRAR a
- * proposito (GPTBot, ClaudeBot, PerplexityBot y los demas no aparecen
- * bloqueados aqui, asi que el `*` los cubre). Hoy una parte de la gente
- * no busca el producto en Google: se lo pregunta a un modelo, y lo que
- * el modelo conteste sale de lo que pudo leer. Bloquearlos es
- * desaparecer de esa conversacion.
- */
+// Esta política se limita a la landing. Búsqueda, entrenamiento y consultas a petición son usos distintos.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [

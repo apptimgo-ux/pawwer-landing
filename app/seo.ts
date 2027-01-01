@@ -33,9 +33,12 @@ import { REDES_SOCIALES } from './redes-sociales';
 
 export const SITE_URL = 'https://www.pawwerapp.com';
 
+export const kommoPaths = { es: '/comparar/pawwer-vs-kommo', en: '/en/compare/pawwer-vs-kommo' };
+
 /** Toda ruta publica del sitio, con su gemela en el otro idioma. */
 export const RUTAS: { es: string; en: string; prioridad: number }[] = [
   { es: '/', en: '/en', prioridad: 1 },
+  { ...kommoPaths, prioridad: 0.7 },
   ...PLAN_SLUGS.map(slug => ({ es: `/planes/${slug}`, en: `/en/plans/${slug}`, prioridad: 0.8 })),
   { es: '/programa-beta', en: '/en/beta-program', prioridad: 0.6 },
   { es: '/terminos-distribuidores', en: '/en/distributor-terms', prioridad: 0.5 },
@@ -94,6 +97,7 @@ function oferta(slug: string, locale: 'es' | 'en') {
   return {
     '@type': 'Offer',
     name: plan?.name || slug,
+    description: plan?.summary,
     url: abs(locale === 'es' ? `/planes/${slug}` : `/en/plans/${slug}`),
     price: numero,
     priceCurrency: 'USD',
@@ -153,7 +157,7 @@ export function preguntas(locale: 'es' | 'en') {
   if (!bloque || bloque.type !== 'faq' || !bloque.items?.length) return null;
   return {
     '@type': 'FAQPage',
-    '@id': `${SITE_URL}/#preguntas`,
+    '@id': abs(locale === 'es' ? '/#preguntas' : '/en#preguntas'),
     mainEntity: bloque.items.map(item => ({
       '@type': 'Question',
       name: item.q,
@@ -179,6 +183,7 @@ export function grafoDePlan(locale: 'es' | 'en', slug: string) {
       migas(locale, slug),
       {
         ...aplicacion(locale),
+        applicationSubCategory: slug === 'content_creator' ? 'Content creation' : 'CRM',
         '@id': abs(locale === 'es' ? `/planes/${slug}#software` : `/en/plans/${slug}#software`),
         name: `PAWWER ${plan?.name || slug}`,
         description: plan?.summary || '',

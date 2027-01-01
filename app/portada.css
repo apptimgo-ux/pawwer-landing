@@ -453,7 +453,7 @@ header.p2.pale .logo .daymark{opacity:1;filter:none}
 /* La portada comparte la navegación, la marca y los puntos de entrada del catálogo. */
 html:root{--font-display:"Bricolage Grotesque",Arial,sans-serif}
 
-body:has(.portada),body:has(.plan-detail){background:#0a0a0b}
+body:has(.portada),body:has(.plan-detail){background:#0a0a0b;--cookie-link-color:#d1d1d5}
 .portada{overflow-x:clip;background:#0a0a0b;color:#fafafa}
 .p2.no-strip{--strip:0px}
 .p2 h1,.p2 h2,.p2 h3{color:inherit}
@@ -490,7 +490,7 @@ body:has(.p2):has(.site-footer) .pastilla-cookies{
   display:block;
   margin:0 auto;
   background:transparent!important;
-  color:#d1d1d5!important;
+  color:var(--cookie-link-color,var(--ink-2))!important;
   border:0!important;
   padding:14px 18px 28px!important;
   font-size:14px!important;

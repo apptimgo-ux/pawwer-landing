@@ -2,17 +2,17 @@ export const solutions = [
   {
     image: 'inicio-demo', plan: 'esencial',
     es: {
-      slug: 'crm-con-ia', label: 'CRM con IA', title: 'CRM con IA para dar seguimiento a tus leads',
-      intro: 'Conecta marketing y ventas. Revisa quién escribió, qué pidió y a quién le toca responder antes de volver a invertir en anuncios.',
-      steps: ['Abre el Inbox y filtra por canal para recuperar la conversación original.', 'Revisa la etapa del contacto en el pipeline y confirma quién lo atiende.', 'Acuerda el siguiente paso y registra la cita en el calendario.'],
+      slug: 'crm-con-ia', label: 'CRM con IA', title: 'CRM con IA para dar seguimiento por WhatsApp',
+      intro: 'Reúne las conversaciones de WhatsApp Business, Instagram y Facebook en PAWWER. Asigna cada consulta a un asesor y deja registrada la próxima cita.',
+      steps: ['Conecta el número de WhatsApp Business de tu negocio. En Conversaciones, filtra por canal para leer la consulta original.', 'Revisa la etapa del contacto en el pipeline y confirma quién lo atiende.', 'Acuerda el siguiente paso y registra la cita en el calendario.'],
       example: 'Una pareja pide una visita a un departamento. El asesor lee en el chat que solo puede ir el sábado, propone dos horarios y anota el elegido. Si otro asesor retoma el caso, ya sabe qué se acordó.',
       question: '¿Por dónde empieza una pyme que usa hojas de cálculo?',
       answer: 'Empieza con las consultas abiertas de esta semana. Al terminar el día, revisa cuántas tienen responsable y una acción pendiente. Antes de migrar el resto, acuerda qué cuenta como una cita.'
     },
     en: {
-      slug: 'ai-crm', label: 'AI CRM', title: 'AI CRM for lead follow-up',
-      intro: 'Connect marketing and sales. See who reached out, what they asked for and who should reply before spending more on ads.',
-      steps: ['Filter the Inbox by channel to find the original conversation.', 'Check the contact’s pipeline stage and confirm who owns the next step.', 'Agree on a time and add the appointment to the calendar.'],
+      slug: 'ai-crm', label: 'AI CRM', title: 'AI CRM for WhatsApp lead follow-up',
+      intro: 'Bring WhatsApp Business, Instagram and Facebook conversations into PAWWER. Assign each inquiry to a sales rep and record the next appointment.',
+      steps: ['Connect your WhatsApp Business number. Filter the inbox by channel to read the original inquiry.', 'Check the contact’s pipeline stage and confirm who owns the next step.', 'Agree on a time and add the appointment to the calendar.'],
       example: 'A couple wants to tour a condo. The agent sees that Saturdays work best, offers two times and records their choice. The next agent can pick up the conversation without asking again.',
       question: 'How should a small team move away from spreadsheets?',
       answer: 'Start with this week’s open inquiries. At closing time, count how many have an owner and a next step. Agree on what qualifies as a booked appointment before moving older records.'
@@ -21,16 +21,16 @@ export const solutions = [
   {
     image: 'conexiones-demostracion', plan: 'escala',
     es: {
-      slug: 'automatizacion-whatsapp', label: 'WhatsApp y Autopilot', title: 'Automatiza la atención por WhatsApp con IA',
-      intro: 'Usa Autopilot para entender la primera consulta y pasarle a tu equipo el contexto que necesita para continuar la venta.',
+      slug: 'automatizacion-whatsapp', label: 'WhatsApp y Autopilot', title: 'Autopilot para WhatsApp Business',
+      intro: 'Elige qué puede responder la IA con la información de tu negocio. Cuando un asesor contesta, Autopilot se pausa y el asesor conserva el historial.',
       steps: ['Autoriza WhatsApp Business y verifica qué número recibirá las consultas.', 'Activa el asistente y prueba una consulta frecuente con tu equipo.', 'Cuando el asesor escribe, el asistente cede la conversación. Confirma precio y disponibilidad en persona.'],
       example: 'Una persona pregunta por una renta de maquinaria. Una buena primera respuesta sería “¿En qué ciudad la necesitas y para qué fecha?”. Con esos dos datos el asesor ya puede revisar el equipo correcto.',
       question: '¿Autopilot confirma una reserva?',
       answer: 'La confirmación queda en manos del equipo. En un restaurante, pregunta por la fecha, la hora y el número de personas antes de comprobar si hay mesa. Consulta los cargos de mensajería de Meta por separado.'
     },
     en: {
-      slug: 'whatsapp-automation', label: 'WhatsApp and Autopilot', title: 'Automate WhatsApp inquiries with AI',
-      intro: 'Use Autopilot to understand a first inquiry and give your team the context to take over the sale.',
+      slug: 'whatsapp-automation', label: 'WhatsApp and Autopilot', title: 'Autopilot for WhatsApp Business',
+      intro: 'Choose which questions AI can answer using your business information. When a rep replies, Autopilot pauses and the conversation history stays with the rep.',
       steps: ['Authorize WhatsApp Business and verify the receiving number.', 'Enable the assistant and test a common question with your team.', 'When a teammate replies, the assistant steps aside. Have a person confirm pricing and availability.'],
       example: 'Someone asks about renting a loader. An opening reply could be “Which city do you need it in, and when?” The rep can now check the right fleet.',
       question: 'Can Autopilot confirm a reservation?',
@@ -76,22 +76,22 @@ export const solutions = [
     }
   },
   {
-    image: 'planner-demostracion', plan: 'empresarial',
+    image: 'planner-demostracion', plan: 'agency',
     es: {
-      slug: 'marketing-agencias', label: 'Agencias y redes', title: 'Marketing para agencias y equipos de redes',
-      intro: 'Organiza el trabajo del community manager entre marcas. Revisa los borradores en Planner y acuerda quién atenderá los mensajes de cada campaña.',
+      slug: 'marketing-agencias', label: 'Agencias y redes', title: 'Marketing y seguimiento para agencias',
+      intro: 'Gestiona redes, contenido y seguimiento comercial por marca. PAWWER Agencia se cotiza según los perfiles de negocio, los canales y las personas que necesitan acceso.',
       steps: ['Confirma el perfil del negocio antes de elegir imágenes o redactar una oferta.', 'Revisa en Planner la fecha de publicación y el canal. Pide al cliente que valide las condiciones.', 'Al cerrar la semana, compara consultas y citas por marca antes de presentar el informe.'],
       example: 'Una agencia lleva una inmobiliaria y un despacho. Para la primera mide visitas a propiedades. Para el segundo cuenta consultas agendadas. Cada informe incluye una decisión para la próxima semana.',
       question: '¿Qué conviene aclarar con el cliente antes de empezar?',
-      answer: 'Quién aprueba, quién responde y cuándo se considera atendida una consulta. Si administras varias marcas, verifica cuántos perfiles e integrantes admite el plan.'
+      answer: 'Prepara una lista por marca con sus redes, quién aprueba cada pieza y quién responde a los prospectos. Incluye cuántas personas necesitan entrar y qué seguimiento espera cada cliente.'
     },
     en: {
       slug: 'agency-marketing', label: 'Agency workflows', title: 'Marketing software for social media agencies',
-      intro: 'Organize community management across brands. Review drafts in Planner and decide who will handle each campaign’s replies.',
+      intro: 'Manage social media, content and sales follow-up by brand. Request a PAWWER Agency quote based on the business profiles, channels and team members you need.',
       steps: ['Confirm the business profile before selecting assets or writing an offer.', 'Review the channel and date in Planner. Ask the client to verify the terms.', 'Compare inquiries and bookings by brand before preparing each weekly report.'],
       example: 'An agency serves a real estate office and a consultancy. It tracks property tours for one and booked consultations for the other. Each report proposes one decision for next week.',
       question: 'What should we agree on with a new client?',
-      answer: 'Decide who approves posts, who responds and what counts as a handled inquiry. Check how many profiles and teammates the plan supports before onboarding brands.'
+      answer: 'List the social accounts for each brand, who approves posts and who replies to prospects. Include the number of people who need access and the follow-up each client expects.'
     }
   }
 ];

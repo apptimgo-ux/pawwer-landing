@@ -79,7 +79,7 @@
     {
       "slug": "esencial",
       "name": "Essential",
-      "summary": "Bring order to your commercial operation.",
+      "summary": "A CRM for up to three teammates with contacts, conversations and appointments. Connect up to two official channels.",
       "inherits": "The essentials to get started",
       "features": [
         {
@@ -160,7 +160,7 @@
     {
       "slug": "empresarial",
       "name": "Enterprise",
-      "summary": "Your entire operation, connected—with more team capacity.",
+      "summary": "Coordinate up to 50 team members and 10 business profiles in the CRM.",
       "inherits": "Everything in Scale, plus",
       "features": [
         {
@@ -296,7 +296,7 @@
     "trialTitle": "Before you confirm",
     "trialLines": [
       {
-        "text": "Eligible accounts get a 7-day trial. Without a trial, your first payment is due on confirmation."
+        "text": "Eligible businesses can try PAWWER for 7 days with a card. Each business gets one trial and beta access counts as a trial. Cancel before the trial ends to avoid the first charge. Without a trial, payment is due on confirmation."
       },
       {
         "text": "Creating an account is free. Check the amount and first payment date at registration."
@@ -570,15 +570,15 @@
       "items": [
         {
           "q": "What is PAWWER?",
-          "a": "PAWWER is a marketing agency that lives inside your business. It brings together the leads that reach you through WhatsApp, Instagram and Facebook, the follow-up on each one, your appointments, the content you publish and your ad campaigns — all in one place. It isn't just a CRM you type into: it creates the content, replies when you can't, and tells you where each customer came from."
+          "a": "PAWWER brings AI content creation, ad management and sales follow-up together. A CRM plan lets your team connect WhatsApp Business, Instagram or Facebook, assign inquiries and book appointments."
         },
         {
           "q": "How much does PAWWER cost?",
-          "a": "Content Creator is US$49 per month, Essential US$99, Scale US$349 and Enterprise US$1,999. The 15% discount requires a single upfront annual payment and automatic renewal. Interest-free installments do not qualify. PAWWER Agency, the service with a team behind it, is quoted by proposal. Prices exclude taxes, which are shown at checkout."
+          "a": "Content Creator costs US{{price.content_creator}} per month for creation and publishing without a CRM. CRM plans start at US{{price.esencial}} per month with Essential. Scale costs US{{price.escala}} and Enterprise US{{price.empresarial}} per month. PAWWER Agency is quoted separately. Taxes appear at checkout. The 15% annual discount requires one upfront payment with automatic renewal and excludes interest-free installments."
         },
         {
           "q": "Is there a free trial?",
-          "a": "Eligible accounts get a 7-day trial. Without a trial, your first payment is due on confirmation."
+          "a": "Eligible businesses can try PAWWER for 7 days with a card. Each business gets one trial and beta access counts as a trial. Cancel before the trial ends to avoid the first charge. Without a trial, payment is due on confirmation."
         },
         {
           "q": "Which social networks can I connect?",
@@ -586,15 +586,15 @@
         },
         {
           "q": "Does PAWWER reply to my customers on its own?",
-          "a": "Yes, if you switch it on. The AI agent answers within seconds to anyone writing for the first time through Messenger, Instagram or WhatsApp, works out what they're after, and hands the lead to your team. The moment someone on your team types, the agent switches itself off — you'll never both be writing to the same lead. And there are things it never does, like quoting prices or confirming availability."
+          "a": "When you enable Autopilot on a supported channel, it can answer questions using information you approve and hand the conversation to your team. It pauses when a teammate replies. Have your team confirm prices and availability."
         },
         {
           "q": "Do I need to know Meta Ads to launch a campaign?",
-          "a": "No. The builder puts the campaign together in six steps, in plain language: who you're talking to, what you want to happen, where the lead arrives, the creative, how much you're spending and who replies. On Meta that's four screens of jargon. There's also a copilot on every step that advises from your business, not from Meta's handbook."
+          "a": "The campaign builder guides you through the audience, objective, creative, budget and follow-up owner. Submitting a campaign requires a connected ad account with the right permissions. Meta reviews the ad."
         },
         {
           "q": "Does it connect to my calendar?",
-          "a": "Yes, to Google Calendar. Every appointment you book shows up there, your client gets the invitation by email even if they don't use PAWWER, and Google reminds you both a day before, 30 minutes before and 5 minutes before. Cancel the appointment in PAWWER and the event goes away, with your client notified."
+          "a": "You can schedule appointments in PAWWER. If you use Google Calendar, check that your calendar is connected and review invitation and reminder settings before relying on them."
         },
         {
           "q": "Is my data mine?",

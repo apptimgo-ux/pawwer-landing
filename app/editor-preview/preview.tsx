@@ -3,7 +3,7 @@
 import { Component, useEffect, useState, type ReactNode } from 'react';
 import { BlockList } from '../blocks';
 import { Header, Footer } from '../site-ui';
-import { assemble, content, siteSettings, type Content, type Locale, type SiteSettings } from '../site-content';
+import { assemble, contentSource, siteSettings, type Content, type Locale, type SiteSettings } from '../site-content';
 
 class PreviewBoundary extends Component<{ children: ReactNode; revision: number }, { failed: boolean }> {
   state = { failed: false };
@@ -31,7 +31,7 @@ export default function Preview() {
       const lang: Locale = message.locale === 'en' ? 'en' : 'es';
       const updatedSettings = message.kind === 'settings' ? message.data : siteSettings;
       if (!updatedSettings?.prices || !updatedSettings?.contact) return;
-      const data = message.kind === 'settings' ? content[lang] : message.data;
+      const data = message.kind === 'settings' ? contentSource[lang] : message.data;
       if (!data || !Array.isArray(data.blocks) || !Array.isArray(data.plans)) return;
       setLocale(lang);
       setSettings(updatedSettings);

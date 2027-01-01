@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Header, Footer } from './site-ui';
 import { content, planHref, type Locale } from './site-content';
 import { solutions, solutionPath } from './solutions';
+import { kommoPaths } from './seo';
 import css from './solutions.module.css';
 
 function find(locale: Locale, slug: string) {
@@ -29,7 +30,9 @@ export function SolutionLinks({ locale, omit }: { locale: Locale; omit?: string 
   return <section className={'wrap '+css.links}>
     <h2>{locale === 'es' ? 'Cómo usar PAWWER' : 'Ways to use PAWWER'}</h2>
     <div>{solutions.filter(s => s[locale].slug !== omit).map(item =>
-      <a key={item.es.slug} href={solutionPath(item, locale)}>{item[locale].label}</a>)}</div>
+      <a key={item.es.slug} href={solutionPath(item, locale)}>{item[locale].label}</a>)}
+      <a href={kommoPaths[locale]}>PAWWER vs. Kommo</a>
+    </div>
   </section>;
 }
 
@@ -38,14 +41,16 @@ export function Solution({ locale, slug }: { locale: Locale; slug: string }) {
   const t = item[locale];
   const es = locale === 'es';
   const home = es ? '/' : '/en';
-  const plan = content[locale].plans.find(p => p.slug === item.plan)!;
+  const plan = content[locale].plans.find(p => p.slug === item.plan);
+  const agency = item.plan === 'agency';
   const screen = { 'inicio-demo':'Inicio', 'contenido-demo':'CMS', 'conexiones-demostracion':'Conexiones', 'planner-demostracion':'Planner' }[item.image];
   return <>
     <Header locale={locale} homeHref={home} altHref={solutionPath(item, es ? 'en' : 'es')} />
     <main id="contenido" lang={es ? 'es-MX' : 'en'} className={css.page}>
       <div className={'wrap '+css.hero}>
         <div><strong>{t.label}</strong><h1>{t.title}</h1><p>{t.intro}</p>
-          <a href={home+'#planes'}>{es ? 'Comparar planes' : 'Compare plans'}</a>
+          {agency ? <a href={home+'#agencia'}>{es ? 'Cotizar PAWWER Agencia' : 'Request an agency quote'}</a> :
+            <a href={home+'#planes'}>{es ? 'Comparar planes' : 'Compare plans'}</a>}
         </div>
         <figure>{item.es.slug === 'analisis-anuncios' ? (
           <CostoCita es={es} />
@@ -71,7 +76,8 @@ export function Solution({ locale, slug }: { locale: Locale; slug: string }) {
         </section>
       )}
       <section className={'wrap '+css.faq}><h2>{t.question}</h2><p>{t.answer}</p>
-        <a href={planHref(locale, plan.slug)}>{es ? 'Ver qué incluye ' : 'Explore the features of '}{plan.name}</a>
+        {plan && <a href={planHref(locale, plan.slug)}>{es ? 'Ver qué incluye ' : 'Explore the features of '}{plan.name}</a>}
+        {agency && <a href={home+'#agencia'}>{es ? 'Solicitar una cotización' : 'Request a quote'}</a>}
       </section>
       <SolutionLinks locale={locale} omit={slug}/>
     </main>
